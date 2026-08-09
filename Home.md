@@ -202,6 +202,55 @@ choice over local `launchd` (below): no permission-popup problem, no
 machine-must-be-awake requirement, and now confirmed to have live data
 access without any special connector wiring.
 
+### Cloud routine build-out — code is ready, blocked on GitHub App install
+Following up on the ambient-Drive finding above, the real weekly routines
+were attempted (not just the diagnostic). Before that, two portability gaps
+were fixed in the pipeline itself, since the cloud sandbox is Linux, not
+macOS:
+
+- `common.py`'s `process_photo()` previously shelled out to macOS `sips`
+  only. It now tries `sips`, then ImageMagick (`magick`/`convert`), then
+  Python Pillow, in that order — same behavior locally, now portable to the
+  cloud sandbox too.
+- `build_fts.py`/`build_xts.py`'s `build_photos_by_lot()` already tolerated
+  *individual* photo failures (skip + warn), but a systemic one (e.g. no
+  image tool available at all) would have silently produced a "successful"
+  build with zero photos in every gallery. Both now hard-fail
+  (`RuntimeError`) if every attempted photo fails to process, distinguishing
+  "no working image tool" from "one corrupt file."
+- `build_xts_from_csv.py` (previously an ad hoc scratch script from the
+  manual test run) is now a committed, real part of the pipeline — the CSV
+  fallback path documented in `prompt_xts.md`'s gotcha needs it.
+- `scripts/weekly_update/` itself had never actually been committed to git
+  before this (it existed on disk locally only) — now committed and pushed,
+  along with new `prompt_fts_cloud.md`/`prompt_xts_cloud.md` (adapted from
+  the local prompts: `mcp__Google_Drive__*` tool names instead of the
+  UUID-prefixed local form, plus a `ToolSearch` step since Drive tools start
+  deferred in a fresh cloud session).
+
+With that in place, creating the two weekly `RemoteTrigger` routines (cron
+`0 0 * * 6` for FTS, `15 0 * * 6` for XTS — Fridays 8pm America/Indianapolis
+= 00:00 UTC Saturday while Indianapolis observes EDT; **this drifts an hour
+earlier once DST ends around Nov 1, 2026**, since cloud cron is fixed UTC and
+doesn't auto-adjust like `launchd`'s local-time scheduling does) failed at
+creation with `403: "You don't have access to a repository this routine
+uses."` — the cloud environment's GitHub connection can't clone the private
+`PaperAnalyticalDeviceND/test_strip_dashboard` repo.
+
+Root cause: GitHub separates **authorization** (OAuth-level, lets an app act
+as a user) from **installation** (the app actually granted repo access on a
+specific account/org — a separate step). Checking confirmed the "Claude"
+GitHub App shows as authorized under the user's personal GitHub account but
+**not installed anywhere** — not the personal account, not the org. Only an
+org **owner** can install an app on an org (regular members who can create
+repos don't have this permission), and Marya is not an owner of
+`PaperAnalyticalDeviceND`. Chris Sweet is an owner and has been asked to
+install the app on the org and grant it access to `test_strip_dashboard`.
+
+**Status: routines not yet created — blocked on that install.** Once it's
+done, creating both routines is the only remaining step (the bodies are
+already drafted in this session and just need to be resubmitted).
+
 ### Local scheduling (`launchd`) — mechanically works, permission model unresolved, now the fallback
 This was built as the fallback while the cloud path looked blocked (see
 above — it no longer does, so this is likely not the long-term answer, but
@@ -246,13 +295,16 @@ given §5's finding, try the cloud `RemoteTrigger` route first.
 
 ## 6. Open items
 
-- Build the real weekly cloud `RemoteTrigger` routine (not the diagnostic
-  one-off) using the confirmed-working ambient-Drive-access approach from
-  [§5](#5-automation-cloud-vs-local) — reuse `prompt_fts.md`/`prompt_xts.md`
-  as the routine prompts, adjust the connector tool-name prefix
-  (`mcp__Google_Drive__*` in the cloud sandbox, not the UUID-prefixed local
-  form), and set `persist_session: true` at least for the first few live
-  runs so failures are debuggable.
+- **Blocked on Chris Sweet (org owner)**: install the "Claude" GitHub App on
+  `PaperAnalyticalDeviceND` with access to `test_strip_dashboard` (see
+  [§5](#5-automation-cloud-vs-local)). Once done, create the two weekly
+  routines (`prompt_fts_cloud.md`/`prompt_xts_cloud.md` are ready, committed,
+  pushed) — this is the only remaining step for cloud automation.
+- After the routines are created, run each once manually (`RemoteTrigger
+  action: "run"`) rather than waiting a full week for the first real proof —
+  specifically check that the Linux photo-processing fallback
+  (ImageMagick/Pillow) actually works in the real sandbox, since it's only
+  been verified to import cleanly, not run against a real photo yet.
 - Medetomidine, benzodiazepine, nitazene, and multi-target dashboards not yet built — no real sheets to build against yet.
 - The hub page's "why the numbers aren't comparable" explainer is user-edited copy — check it's still accurate as new targets get added, since it currently only speaks to fentanyl/xylazine specifics.
 - If/when a third target sheet exists, that's the right moment to revisit whether `build_fts.py`/`build_xts.py` should be refactored into a shared config-driven parser (see [§4](#4-extending-to-new-targets)) — not before.
