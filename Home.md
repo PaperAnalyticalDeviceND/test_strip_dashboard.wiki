@@ -158,31 +158,55 @@ these indices go stale *silently* — wrong data in the right shape, not a
 crash. Re-verify against a fresh header row before trusting a rebuild after
 any form edit.
 
-## 5. Automation: cloud vs. local, and why neither is fully solved yet
+## 5. Automation: cloud vs. local
 
-The goal is a weekly rebuild with no manual step. Two paths were tried; both
-hit a real wall, documented here so the next attempt doesn't repeat the same
-dead ends.
+The goal is a weekly rebuild with no manual step. The cloud path looked
+blocked for a while, based on a real but incomplete diagnosis — corrected
+below once an actual test resolved it.
 
-### Cloud routine (claude.ai scheduled routine) — blocked
-A `RemoteTrigger`-based cloud routine runs in a fully isolated Anthropic
-cloud sandbox with no access to the user's local machine — it needs its own
-registered Google Drive/Sheets MCP connector, attached at the claude.ai
-account level. Repeated checks (`list_connectors`, the `/schedule` skill's
-own connector check) showed **no connector available** to cloud routines,
-even after the user confirmed Google Drive showed as "Connected" in the
-general claude.ai UI, and even after a disconnect/reconnect. The key finding
-that explained it: when finally tested from claude.ai's own chat surface,
-the working connector's tool-name prefix
-(`mcp__59170adc-5242-42d9-a35c-f748cfef1da1__`) turned out to be **the exact
-same connector already available to this local Claude Code session** —
-strong evidence it's scoped to local/chat use, not registered as a
-cloud-routine-attachable connector. This may be a temporary platform gap
-rather than a permanent one; worth re-checking periodically rather than
-assuming it'll never work.
+### Cloud routine (claude.ai scheduled routine) — confirmed working, ambient Drive access
+Earlier checks (`list_connectors`, the `/schedule` skill's own connector
+check) consistently showed **no Google Drive connector registered** for
+cloud `RemoteTrigger` routines, even though the account-level connector
+showed as "Connected" in the general claude.ai UI and survived a
+disconnect/reconnect. The working theory at the time was that the connector
+tool-name prefix seen locally (`mcp__59170adc-5242-42d9-a35c-f748cfef1da1__`)
+was scoped to local/chat use only and not attachable to cloud routines via
+`mcp_connections`.
 
-### Local scheduling (`launchd`) — mechanically works, permission model unresolved
-Given local access reliably works, the fallback is a `launchd` LaunchAgent
+That theory was wrong, or at least incomplete. With help from a collaborator
+("Chris Sweet's Claude," debugging the same class of problem elsewhere), a
+direct test settled it: create a `RemoteTrigger` routine with **no
+`mcp_connections` field at all** and see whether Drive access is available
+anyway. It was. A diagnostic routine run in the cloud sandbox found 8 tools
+under the prefix `mcp__Google_Drive__*` (a human-readable name, not the
+UUID-prefixed form seen locally) already present — initially shown as
+"still connecting," then loadable via `ToolSearch` with no attachment step —
+and a live call to `list_recent_files` succeeded immediately, returning real,
+current files from `mlieberm@nd.edu`'s Drive (including the FTS response
+sheet itself) with no auth prompt.
+
+**Conclusion: first-party Google Drive access is ambient for cloud
+`RemoteTrigger` routines on this account** — no `mcp_connections` entry is
+needed, and the two earlier attempts to explicitly attach a `connector_uuid`
+were solving a problem that didn't need solving. (A process note: the first
+attempt at this diagnostic used `persist_session: false` — the default — so
+the routine fired and produced a real answer, but the session transcript
+wasn't retrievable afterward and the finding was lost. `persist_session`
+needs to be set explicitly at the top level of the trigger body, not nested
+under `job_config.ccr`, for a one-time diagnostic routine's output to be
+readable after the fact.)
+
+This reopens the cloud path as the likely better long-term automation
+choice over local `launchd` (below): no permission-popup problem, no
+machine-must-be-awake requirement, and now confirmed to have live data
+access without any special connector wiring.
+
+### Local scheduling (`launchd`) — mechanically works, permission model unresolved, now the fallback
+This was built as the fallback while the cloud path looked blocked (see
+above — it no longer does, so this is likely not the long-term answer, but
+is kept documented since it's the only path proven to fully round-trip a
+real rebuild end-to-end so far). The `launchd` LaunchAgent
 (`scripts/weekly_update/edu.nd.lieberman.test-strip-weekly-update.plist`,
 Fridays 8pm local time — launchd uses the system clock directly, so this
 follows DST automatically with no manual UTC conversion, unlike the cloud
@@ -211,17 +235,24 @@ correctly.
   nothing for a human to click. It just stalls. This is worth knowing before
   assuming that option is available.
 
-**Recommended next step:** debug the narrow-allowlist syntax (why did
-`--allowedTools` not cover the specific MCP tool name?) rather than settling
-for the full bypass — check whether MCP tool permissions need a different
-specifier format, or whether they require a project/global `settings.json`
-allow-list instead of a CLI flag. Once that's sorted, `run_weekly_update.sh`
-already has the right structure (just needs the permission flag swapped)
-and doesn't need to be rebuilt from scratch.
+**Recommended next step (if the cloud path stalls for some other reason):**
+debug the narrow-allowlist syntax (why did `--allowedTools` not cover the
+specific MCP tool name?) rather than settling for the full bypass — check
+whether MCP tool permissions need a different specifier format, or whether
+they require a project/global `settings.json` allow-list instead of a CLI
+flag. `run_weekly_update.sh` already has the right structure (just needs the
+permission flag swapped) and doesn't need to be rebuilt from scratch. But
+given §5's finding, try the cloud `RemoteTrigger` route first.
 
 ## 6. Open items
 
-- Automation's permission model (see [§5](#5-automation-cloud-vs-local-and-why-neither-is-fully-solved-yet)) — the concrete next thing to pick up.
+- Build the real weekly cloud `RemoteTrigger` routine (not the diagnostic
+  one-off) using the confirmed-working ambient-Drive-access approach from
+  [§5](#5-automation-cloud-vs-local) — reuse `prompt_fts.md`/`prompt_xts.md`
+  as the routine prompts, adjust the connector tool-name prefix
+  (`mcp__Google_Drive__*` in the cloud sandbox, not the UUID-prefixed local
+  form), and set `persist_session: true` at least for the first few live
+  runs so failures are debuggable.
 - Medetomidine, benzodiazepine, nitazene, and multi-target dashboards not yet built — no real sheets to build against yet.
 - The hub page's "why the numbers aren't comparable" explainer is user-edited copy — check it's still accurate as new targets get added, since it currently only speaks to fentanyl/xylazine specifics.
 - If/when a third target sheet exists, that's the right moment to revisit whether `build_fts.py`/`build_xts.py` should be refactored into a shared config-driven parser (see [§4](#4-extending-to-new-targets)) — not before.
