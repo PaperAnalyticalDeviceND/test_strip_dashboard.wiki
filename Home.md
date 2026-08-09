@@ -87,7 +87,16 @@ template must be escaped the same way — this is not optional.**
 
 ### One dashboard per target, not one dashboard trying to fit everything
 See [§4](#4-extending-to-new-targets) — this was a deliberate, discussed
-tradeoff, not an oversight.
+tradeoff, not an oversight. The public hub page used to state this
+reasoning directly in its own footer ("This index links out to each
+target's own dashboard rather than merging them into one page, so each
+stays independently maintainable while the underlying per-target data
+schemas are still settling.") — that sentence was cut from the visible
+page on 2026-08-09 as part of a content rewrite (plain-language intro,
+Why-we-test/What-we-test/Limitations structure, live stat cards, a test
+strip anatomy figure), on the reasoning that a visitor doesn't need the
+internal "why this repo is shaped this way" explanation — that's exactly
+what this wiki section is for.
 
 ### A separate repo, not a folder in `annotated_chemopad`
 This work started as `scripts/lot_dashboards/` inside `annotated_chemopad`
@@ -157,6 +166,20 @@ already happened in these real sheets). If a form's question order changes,
 these indices go stale *silently* — wrong data in the right shape, not a
 crash. Re-verify against a fresh header row before trusting a rebuild after
 any form edit.
+
+**Adding a target's card to the hub**: `templates/hub_template.html` +
+`build_hub.py` (added 2026-08-09) generate the hub page's live stat chips
+by reading `const DATA.overall` back out of each target's *already-built*
+dashboard HTML — the same pattern `common.py`'s functions use, extended one
+level up. A new target's card starts as one of the `.card.planned` blocks
+in the template; promoting it to live means turning it into an `<a
+class="card">` linking to `<target>.html`, adding `__<TARGET>_LOTS__` /
+`__<TARGET>_SUBS__` / rate-style placeholders to its `.target-stats` row,
+and adding the matching `replacements` entries + a `_build/<target>.html`
+argument in `build_hub.py`. The GitHub Actions workflow needs a new
+fetch+build step for the target mirroring the existing FTS/XTS ones, ahead
+of the `Build hub` step (which reads all the just-built dashboards, hub
+included last).
 
 ## 5. Automation: cloud vs. local
 
