@@ -295,16 +295,80 @@ given §5's finding, try the cloud `RemoteTrigger` route first.
 
 ## 6. Open items
 
-- **Blocked on Chris Sweet (org owner)**: install the "Claude" GitHub App on
-  `PaperAnalyticalDeviceND` with access to `test_strip_dashboard` (see
-  [§5](#5-automation-cloud-vs-local)). Once done, create the two weekly
-  routines (`prompt_fts_cloud.md`/`prompt_xts_cloud.md` are ready, committed,
-  pushed) — this is the only remaining step for cloud automation.
-- After the routines are created, run each once manually (`RemoteTrigger
-  action: "run"`) rather than waiting a full week for the first real proof —
-  specifically check that the Linux photo-processing fallback
-  (ImageMagick/Pillow) actually works in the real sandbox, since it's only
-  been verified to import cleanly, not run against a real photo yet.
+- **Cloud automation is set up but not yet proven on its own schedule.**
+  Chris Sweet (org owner) installed the GitHub App on `PaperAnalyticalDeviceND`
+  with access to `test_strip_dashboard`, which unblocked routine creation.
+  Both weekly `RemoteTrigger` routines now exist and are enabled (FTS:
+  `trig_01QAco3NRDD9DQNWhtndwoC6`, Fridays 00:05 UTC; XTS:
+  `trig_01Pmikmmcg5HiBBqjfcNE3cj`, Fridays 00:15 UTC — see
+  [§5](#5-automation-cloud-vs-local)). Neither has fired on its own schedule
+  yet (next run ~2026-08-15); the only real-data rebuilds so far were the
+  manual ones described in [§7](#7-dashboard-content-and-ui-updates-2026-08-09).
+  Worth checking after the first scheduled fire that the Linux
+  photo-processing fallback (ImageMagick/Pillow) behaves the same as it did
+  in that manual run.
 - Medetomidine, benzodiazepine, nitazene, and multi-target dashboards not yet built — no real sheets to build against yet.
 - The hub page's "why the numbers aren't comparable" explainer is user-edited copy — check it's still accurate as new targets get added, since it currently only speaks to fentanyl/xylazine specifics.
 - If/when a third target sheet exists, that's the right moment to revisit whether `build_fts.py`/`build_xts.py` should be refactored into a shared config-driven parser (see [§4](#4-extending-to-new-targets)) — not before.
+
+## 7. Dashboard content and UI updates (2026-08-09)
+
+A round of content/UX changes, all now live on both dashboards and
+committed to `templates/`:
+
+- **Hub navigation.** Both dashboards got a small "← All targets" link back
+  to the hub Artifact, so users don't need the browser back button.
+- **Interferent filter flipped.** The toggle now reads "Only lots with no
+  known interferents" (previously "only lots with a known interferent") —
+  people are more often looking for clean lots than flagged ones.
+- **XTS-specific: DI-vs-tap de-emphasis.** Removed the "DI vs. tap gap" stat
+  card and the tap tile's special highlight color; retitled the water panel
+  "Detection of xylazine"; relabeled "tap water" as "hard tap water";
+  shortened the explainer paragraph to lab-provided text; replaced the sort
+  dropdown's "DI-Tap gap (worst first)" with "less affected by hard water"
+  (ascending order — smallest gap first).
+- **Interference matrix: structures + plain-language descriptions.** Each
+  substance column header now shows a small chemical structure thumbnail
+  and a one-line description. Structures are public-domain skeletal
+  formulas from Wikimedia Commons (`PD-chem` — verified via two spot-checked
+  file pages, consistent with standard practice for this image category),
+  embedded as raw inline SVG (no rasterization, no base64 overhead) and
+  cited in each dashboard's footer with a link back to the source Wikipedia
+  article. One downloaded file (Procaine's) had two malformed
+  `<path d="z"/>` elements (empty Illustrator-export artifacts) that threw
+  browser console errors; stripped them (zero visual effect, since they were
+  `fill:none` no-ops) before embedding.
+  Descriptions went through an explicit review pass with the lab and were
+  rewritten twice: first from technical language ("alpha-2 adrenergic
+  agonist") to plain language, then corrected for accuracy — Procaine *is*
+  Novocain, not merely similar to it; Levamisole and Methadone don't have an
+  established fentanyl-specific "common cut" association and were reworded
+  to drop that claim; Methamphetamine/MDMA on the **FTS** dashboard were
+  simplified to just "a stimulant drug" / "a party drug" with no
+  drug-supply co-occurrence claim, since that association isn't established
+  for fentanyl the way it is for xylazine (XTS's versions of those two keep
+  the xylazine co-occurrence text). FTS and XTS now have independently
+  authored description sets rather than one shared dict, specifically so
+  this kind of per-target accuracy correction is possible without cross-target
+  side effects.
+- **Both rebuilds used real, fresh data** fetched via the local Google Drive
+  connector and built through two background agents (isolated git
+  worktrees) rather than in the main session, to avoid pulling ~100+ photo
+  downloads through the orchestrating conversation's own context — the same
+  reasoning that shaped the original cloud-automation prompt design in
+  §5/§7 of this doc. FTS: 96 submissions / 34 lots / 107 photos, zero
+  failures. XTS: 72 submissions / 21 lots / 16 photos, zero failures.
+  A real coordination bug surfaced during this: the agents' worktrees were
+  created *before* the template edits and fresh spreadsheet exports existed
+  in the main repo, so they initially had neither — worktree isolation
+  means uncommitted changes and gitignored data files don't carry over
+  automatically. Fixed by messaging both agents mid-run with explicit `cp`
+  instructions. Also, since substance-description wording changed *after*
+  the first build+publish for both dashboards, both were built once, then
+  had a targeted string-replace patch applied to swap in the finalized
+  `SUB_INFO` block and republished — cheaper than re-running the full
+  photo-fetch pipeline a second time.
+- The hub page's leftover "draft, awaiting edits" flag element had already
+  been removed from the visible page in an earlier session; found and
+  removed one orphaned unused CSS rule (`.draft-flag`) left behind from that
+  cleanup.
