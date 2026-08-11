@@ -9,5 +9,24 @@ Catalog of all wiki pages, organized by category.
 
 ## Overview
 - [Home](Home_test_strip_dashboard) — Project summary and navigation
+- [Architecture Overview](Architecture-Overview) — Operational map of the whole build-to-publish system
 
-<!-- Add pages here as the wiki grows -->
+## Build pipeline
+- [Build Pipeline](Build-Pipeline) — The network-free Python: common.py, build_fts/xts/hub, invariants
+- [Result Reading Logic](Result-Reading-Logic) — Why FTS (binary) and XTS (1-10 intensity) classify results differently
+- [Data Sources](Data-Sources) — The two response sheets, photo columns, and service-account access
+
+## Operations
+- [Automation](Automation) — The weekly GitHub Actions rebuild (supersedes cloud-routine/launchd)
+- [Publishing Model](Publishing-Model) — GitHub Pages at padproject.info (supersedes the Artifact URLs)
+- [Operational Runbook](Operational-Runbook) — Manual runs, failure triage, secret location
+- [Handoff to Marya's Claude](Handoff-to-Maryas-Claude) — Operator-facing orientation
+
+## Security
+- [Security Constraints](Security-Constraints) — XSS/escaping rules, CSP, secret handling
+
+## Extending
+- [Target Extension Recipe](Target-Extension-Recipe) — Adding medetomidine / benzodiazepines / nitazenes
+
+## Design narrative (historical)
+- [Design Notes](website) — Original rationale snapshot; parts superseded by Automation and Publishing Model

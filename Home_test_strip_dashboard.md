@@ -12,19 +12,30 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - **[Index](index_test_strip_dashboard)** — Full catalog of all wiki pages
 - **[Log](log_test_strip_dashboard)** — Chronological record of wiki updates
 
+This project builds and publishes the Lieberman Lab's drug-checking test-strip
+lot-testing QC dashboards (FTS/fentanyl, XTS/xylazine, and future targets) as
+static self-contained pages, served at
+[padproject.info/test_strip_dashboard](https://padproject.info/test_strip_dashboard/).
+Start with [Architecture Overview](Architecture-Overview) for the map of the running system.
+
 ## Categories
 
-<!-- As top-level categories emerge in index_test_strip_dashboard.md, mirror their
-     headers here with 1-3 representative links per category. This is a
-     curated human-facing nav surface, not a comprehensive catalog —
-     leave that to the Index. -->
+### Overview
+- [Architecture Overview](Architecture-Overview) — the whole build-to-publish system
 
-*No categories yet. Add them here as the wiki grows.*
+### Build pipeline
+- [Build Pipeline](Build-Pipeline) — the network-free Python build stage
+- [Result Reading Logic](Result-Reading-Logic) — per-target result classification
 
-## Getting Started
+### Operations
+- [Automation](Automation) — the weekly GitHub Actions rebuild
+- [Publishing Model](Publishing-Model) — GitHub Pages hosting at padproject.info
+- [Operational Runbook](Operational-Runbook) — trigger a rebuild, triage a failure
 
-Ask your LLM to ingest key project documents:
+### Security
+- [Security Constraints](Security-Constraints) — escaping, CSP, secret handling
 
-> "Read the README and any key docs, then build out the wiki with concept pages, entity pages, and cross-references."
+### Extending
+- [Target Extension Recipe](Target-Extension-Recipe) — adding a new target dashboard
 
-See [SCHEMA](SCHEMA_test_strip_dashboard) for wiki conventions and maintenance workflows.
+See the [Index](index_test_strip_dashboard) for the full catalog and [SCHEMA](SCHEMA_test_strip_dashboard) for wiki conventions.
