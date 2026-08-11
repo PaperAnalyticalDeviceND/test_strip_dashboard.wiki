@@ -1,0 +1,42 @@
+---
+type: reference
+up: "[[Architecture-Overview]]"
+extends: "[[Build-Pipeline]]"
+related: ["[[Result-Reading-Logic]]", "[[Security-Constraints]]", "[[Automation]]"]
+tags: [extension, new-target, recipe]
+---
+
+# Target Extension Recipe
+
+What to copy and change to add a new target dashboard (medetomidine, benzodiazepines, nitazenes, or a multi-target strip). The lab has deliberately *not* built a generic config-driven parser yet: with only two real examples, a "generic" schema risks being generalized from fentanyl's shape and quietly wrong for the third target. Revisit that only once a third or fourth real sheet exists. See [Design Notes](website) §4.
+
+## Start from XTS
+
+Copy `build_xts.py` and `templates/xts_template.html`, not the FTS ones. `build_xts.py` is the more general of the two (multi-panel, intensity-aware) and is closer to what a new multi-panel target needs.
+
+## What to change per target
+
+1. **`COL = dict(...)`** — the 0-indexed column map. Verify every index against a fresh header row from the new sheet; do not assume it matches XTS. Columns are hardcoded on purpose (see [Build Pipeline](Build-Pipeline)).
+2. **`SUBSTANCES` and `SUB_LABEL`** — the interference panel. Panels are chosen per target from what is structurally close and actually co-occurs (xylazine's panel is other alpha-2 agonists; fentanyl's is common cuts). Do not reuse another target's panel wholesale.
+3. **Result classification** — adapt `parse_result()` / the panel logic to the new strip's encoding. Encoding differs by strip brand, not just by target. A drug *class* (benzos, nitazenes) needs several model molecules as a panel rather than one headline rate. See [Result Reading Logic](Result-Reading-Logic).
+4. **Detection thresholds and sample conditions** — set by the product's own clinical/forensic relevance, not a shared scale. XTS compares DI vs hard tap water; a new target may or may not.
+5. **Escape any new field** you render. This is mandatory. See [Security Constraints](Security-Constraints).
+
+## Wire it into the hub
+
+`build_hub.py` reads each dashboard's `const DATA.overall` to fill hub stat placeholders. To add a target's card:
+
+- In `templates/hub_template.html`, promote the target's `.card.planned` block to an `<a class="card">` linking to `<target>.html`, and add `__<TARGET>_LOTS__` / `__<TARGET>_SUBS__` / rate placeholders to its stat row.
+- In `build_hub.py`, add the matching `replacements` entries and a `_build/<target>.html` argument.
+
+## Wire it into automation
+
+In `.github/workflows/weekly-update.yml`, add a fetch step (`fetch_drive.py` with the new sheet ID and photo column) and a build step for the target, both **before** the `Build hub` step (the hub reads all just-built dashboards and must run last). See [Automation](Automation).
+
+## See also
+
+- [Build Pipeline](Build-Pipeline) — the modules and invariants you are extending
+- [Result Reading Logic](Result-Reading-Logic) — per-target classification differences
+- [Security Constraints](Security-Constraints) — escaping obligations for new fields
+- [Automation](Automation) — adding fetch/build steps to the workflow
+- [Design Notes](website) — why the generic parser is deliberately deferred
