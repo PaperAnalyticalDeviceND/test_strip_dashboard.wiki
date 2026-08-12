@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-11] query + ingest | Scanned for lot-number and brand-name typos
+- by: MaryaLieberman via claude-code
+- Marya asked to extend the typo review to lot numbers and brand names after the DIAB/DOAB finding
+- Scanned both dashboards' actual lot lists for near-duplicates (normalized edit distance), then cross-checked each candidate against tester/date/expiration overlap before calling it likely vs. unlikely — lot numbers alone being close is weak evidence, since sequential/date-coded numbering is normal for this data
+- Found 3 high-confidence same-lot pairs (matching tester, day, and expiration or near-identical string) and 1 high-confidence brand-name typo ("Topaz Diagnostic" vs "Topaz Diagnostics"); also a lower-priority "worth a look" group with a plausible alternate explanation
+- Added to the same open item in [Data-Sources](Data-Sources#known-data-quality-issue-possible-lot-number-and-brand-name-typos-open-tracked), still tracked toward the 2026-08-18 check-in
+
 ## [2026-08-11] ingest | Filed the expiration-date typo cleanup as a tracked to-do
 - by: MaryaLieberman via claude-code
 - Marya confirmed the newly-readable expiration dates include real tester typos, not just the display bug, and asked for a to-do list to track manual correction in the source sheets, with a check-in around next week
