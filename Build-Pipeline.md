@@ -27,6 +27,14 @@ The network-free Python that turns a downloaded `.xlsx` and a folder of raw phot
 
 **Column positions are hardcoded, not inferred from header text.** Both build scripts hold a `COL = dict(...)` of 0-indexed positions near the top, verified against the live sheet as of 2026-08. Inferring structure from header strings is fragile against typos and form reordering, both of which have already happened. If a form's question order changes, these indices go stale *silently* (wrong data in the right shape, not a crash). Re-verify against a fresh header row after any form edit.
 
+## Every date-like column needs `excel_serial_to_dt()`, not just the timestamp
+
+Google Sheets stores dates as a numeric serial (days since 1899-12-30), not text. `parse_records()` always ran the submission timestamp column through `excel_serial_to_dt()`, but the `expiration` column was carried through as the *raw* cell string and rendered as-is — until 2026-08-11, the lot drawer showed `exp. 46298.0` instead of a real date. The bug was silent because it didn't crash or even look obviously wrong at a glance (a big number in a date-ish spot); it took someone actually reading the drawer to notice.
+
+The fix, and the pattern for any future date-like field: convert with `excel_serial_to_dt()` in `parse_records()` (giving a real `datetime`/`None`, not a string), keep the parsed value through `build_dashboard_data()`, and only format to a display string (`strftime('%-m/%-d/%Y')`) at the point of building the output dict. **Sort by the parsed date, not the formatted string** — lexicographic sort of `M/D/YYYY` strings does not match chronological order (e.g. `"10/1/2025"` sorts before `"9/1/2025"` as strings, but October is after September).
+
+When adding a new target or a new column to an existing one: any column that is a date in the sheet — expiration, a second timestamp, anything with "date" in its label — needs this same treatment. Don't assume a column already looks like a usable date just because it displays as a number; verify what actually renders in the built HTML, not just that the build script ran without error.
+
 ## Running a build standalone
 
 ```
