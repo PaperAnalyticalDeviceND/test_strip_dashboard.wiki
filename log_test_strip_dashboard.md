@@ -7,6 +7,15 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-12] ingest | GoatCounter usage stats now pulled into git history
+- by: MaryaLieberman via claude-code
+- Marya asked whether GoatCounter usage data could be pulled into the git record without waiting for self-hosting; confirmed yes, the API works the same on the hosted tier
+- Walked Marya through creating a `GOATCOUNTER_API_TOKEN` repo secret (GitHub Settings > Secrets and variables > Actions), never handled or seen by the assistant directly
+- Wrote `analytics/goatcounter/pull_stats.py` (stdlib-only) and a new weekly workflow, `.github/workflows/goatcounter-snapshot.yml`, that pulls totals and per-page/per-event hit counts and commits them to `analytics/goatcounter/snapshot.json`, overwritten each run so git history is the historical record
+- First live run failed with an unexplained `HTTP 404` on a route confirmed to exist in GoatCounter's own source; diagnosed by ruling out endpoint path and token permissions, then finding the real cause (default urllib User-Agent likely blocked by hosting-level bot protection) — see [Operational-Runbook](Operational-Runbook) for the full debugging note
+- Fixed and reran; confirmed real data landed correctly (10 total pageviews, 3 events, per-page breakdown matching hub/fts.html/xts.html plus the fts/xts view-switch events) in commit `12d443d` on `main`
+- Documented the workflow and the debugging gotcha in [Operational-Runbook](Operational-Runbook); updated [Security-Constraints](Security-Constraints) to reflect the working pull script alongside the still-unused self-host scaffolding
+
 ## [2026-08-12] ingest | Added privacy-respecting analytics (GoatCounter)
 - by: MaryaLieberman via claude-code
 - Marya asked about tracking usage of the hub/FTS/XTS pages; discussed options (GitHub's built-in repo Traffic tab vs. a small analytics script) and recommended a cookieless, non-identifying tool over Google Analytics given the site's audience
