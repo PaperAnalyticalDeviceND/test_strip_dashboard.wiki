@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-11] fix + ingest | Expiration dates were raw serial numbers; fixed, added post-expiration flag
+- by: MaryaLieberman via claude-code
+- Found that the `expiration` column was carried through as the raw Excel serial string and rendered as-is (e.g. `exp. 46298.0`) — only the timestamp column was ever run through `excel_serial_to_dt()`. Fixed in both `build_fts.py` and `build_xts.py`: parse at record-parsing time, format as `M/D/YYYY` for display, sort by the parsed date (not the formatted string, which sorts wrong lexicographically)
+- Added a `post_exp` flag per submission (that submission's own test date vs. its own recorded expiration date, not a lot-level consensus, since testers occasionally mistype it and different submissions for the same lot can disagree) — flagged rows show in the drawer's submission table in the crit color with a small "POST EXP" tag and a tooltip stating the expiration compared against. 14 of 96 real FTS submissions are currently flagged
+- Documented the bug and the general lesson (any date-like column needs the same conversion, not just the timestamp) in [Build-Pipeline](Build-Pipeline); added a checklist item to [Target-Extension-Recipe](Target-Extension-Recipe)
+- Pushed to `main` (d80c7a6), triggered `weekly-update` via `workflow_dispatch` for a full live rebuild (run 31556147188), and verified the fix and flag are present in the published `gh-pages` output
+
 ## [2026-08-11] fix + ingest | Mobile rendering was broken; fixed and documented
 - by: MaryaLieberman via claude-code
 - Found, while checking the dashboards on a real mobile viewport at Marya's request, that `fts_template.html` and `xts_template.html` had no `<!doctype>`/`<head>`/`<body>` wrapper, no `<meta charset>`, no `<meta name="viewport">`, and no `<title>` at all — just a bare `<style>` block. Browsers silently patched this into a document, so it looked fine on desktop; without the viewport meta tag, mobile browsers defaulted to a virtual ~980px viewport and rendered the page zoomed out
