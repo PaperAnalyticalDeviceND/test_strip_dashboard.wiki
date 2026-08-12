@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-11] fix + ingest | Mobile rendering was broken; fixed and documented
+- by: MaryaLieberman via claude-code
+- Found, while checking the dashboards on a real mobile viewport at Marya's request, that `fts_template.html` and `xts_template.html` had no `<!doctype>`/`<head>`/`<body>` wrapper, no `<meta charset>`, no `<meta name="viewport">`, and no `<title>` at all — just a bare `<style>` block. Browsers silently patched this into a document, so it looked fine on desktop; without the viewport meta tag, mobile browsers defaulted to a virtual ~980px viewport and rendered the page zoomed out
+- Added the correct doctype/head/body skeleton (matching what `hub_template.html` already had) to both templates; verified mobile (375px) now renders as a real single-column layout and desktop (1280px) is pixel-identical to before
+- Documented the requirement and the correct verification method (actual mobile-width viewport, not a narrowed desktop window) in [Build-Pipeline](Build-Pipeline); added a checklist item to [Target-Extension-Recipe](Target-Extension-Recipe) so a new target inherits the fix rather than re-introducing the gap
+- Pushed to `main` (ecf26ae), triggered `weekly-update` via `workflow_dispatch` for a full live rebuild (run 31555169814), and verified `viewport`/`title` tags are present in the published `gh-pages` output
+
 ## [2026-08-11] update | Matrix row headers link to the lot drawer
 - by: MaryaLieberman via claude-code
 - Made the brand/lot cell in each interference-matrix row clickable, opening the same detail drawer as clicking the lot's card in Lots overview (reuses the existing `openDrawer(brand||lot)` key); scoped to the row-header cell only so the interference data cells stay non-interactive
