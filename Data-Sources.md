@@ -40,7 +40,25 @@ After fixing the serial-number display bug (see [Build Pipeline](Build-Pipeline#
 
 **Submissions where the test date is after that submission's own recorded expiration** (the `post_exp` flag shown in each dashboard's drawer) — not all of these are typos. `Rapid Response` D805010 has the identical expiration `5/12/2020` entered independently by five different testers across five separate submissions in 2023-2024; that consistency across independent people makes it far more likely a genuinely old, correctly-recorded expiration (strips tested well past expiry) than a shared typo. Treat repeated-identical-value cases as probably-correct-but-old, and single-occurrence outliers (especially near a plausible transposition, like `WiseBatch` W2308010's `10/8/2015`) as the typo candidates worth prioritizing.
 
-**Bonus finding, not an expiration issue but related data quality**: FTS lot numbers `DIAB24070801` and `DOAB24070801` (Rapid Response) differ by one character (I vs O) and may be the same physical lot split into two dashboard entries by a typo in the lot-number field, not the expiration field. Worth a look during the same manual pass, since it would currently be undercounting that lot's real submission count on the dashboard.
+## Known data-quality issue: possible lot-number and brand-name typos (open, tracked)
+
+**Status as of 2026-08-11: open, same manual-correction pass as the expiration dates above.** Found by scanning for near-duplicate lot numbers within a brand and near-duplicate brand spellings, using edit distance after normalizing whitespace/punctuation/case. Unlike expiration dates, **lot numbers are not expected to be identical** — sequential or date-coded lot numbering is normal, so a small edit distance alone is weak evidence. Each candidate below was cross-checked against tester, submission date, and recorded expiration for corroboration before being called likely vs. unlikely to be a typo.
+
+**High confidence** (same tester, same day, and a matching/overlapping expiration or near-identical string):
+
+- FTS, Rapid Response: `DIAB24070801` and `DOAB24070801` — same tester (Afton Mosley), same day (2026-03-05), `DIAB...`'s expiration (`1/23/2025`) is one of the two conflicting values already recorded for `DOAB...`. Likely an I/O typo (adjacent on a QWERTY keyboard).
+- FTS, Topaz Diagnostic(s): `FYL 241002-s` and `FYL2410002-s` — same tester (Afton Mosley), same day (2026-02-20), identical expiration (`10/10/2026`). One is missing a digit and has a stray space.
+- XTS, WHPM: `F080230116` and `F0808230116` — same tester (Braden Whitelatch), same day (2025-05-01), near-identical string (one has a repeated digit group). Neither recorded an expiration, so no corroboration from that field, but tester+day match is strong on its own.
+- FTS brand name: **"Topaz Diagnostic" vs "Topaz Diagnostics"** — brand names, unlike lot numbers, should be identical for a real brand; this is almost certainly the same company with an inconsistently-typed "s." Four lot entries currently split across the two spellings.
+
+**Worth a look, but plausibly two genuinely different lots** (sequential/date-coded numbering, different testers or dates, or a shared batch expiration) — lower priority than the high-confidence group:
+
+- FTS, Safe Strips: `A221240501` / `A221240901` (same tester, but ~2 months apart and different expirations — `0501`/`0901` reads like month-coded numbering)
+- FTS, TN Scientific: `TN202410` / `TN202408` (reads like year+month-coded numbering; different testers, different weeks)
+- XTS, Rapid Response: `DOAB24030002` / `DOAB24030003` (their recorded expirations, `3/10/2026` vs `10/3/2026`, look day/month-swapped — worth checking even if the lot numbers turn out to be genuinely different)
+- XTS, Rapid Response: `DOAB25050010` / `DOAB25050012` (share the identical expiration `5/13/2028` and the same tester, but 2 weeks apart — could be a shared production-batch expiration rather than one mistyped lot)
+
+If any of the high-confidence pairs are confirmed as the same physical lot, correcting the lot-number field will also merge their submission counts on the dashboard (currently undercounted as two separate lots).
 
 ## Photo handling notes
 
