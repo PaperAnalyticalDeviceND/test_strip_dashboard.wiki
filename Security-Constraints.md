@@ -20,9 +20,16 @@ Two defenses, both required:
 
 **Any new field added to a template must be escaped the same way. This is not optional.** If you add a new report format that is ever embedded raw into HTML, run it through `embed_json_in_script()` or the JS `esc()`. See [Target Extension Recipe](Target-Extension-Recipe).
 
-## Static pages, strict CSP
+## Static pages, strict CSP — one deliberate exception as of 2026-08-12
 
 Dashboards are self-contained HTML with no render-time network calls. This was originally shaped by the claude.ai Artifact CSP (which blocks external requests entirely), so all data and photos are baked in at build time. The property still holds on GitHub Pages and is worth preserving: no live API, no remote images, nothing to exfiltrate to.
+
+**One deliberate exception**: all three pages (hub, FTS, XTS) load a GoatCounter analytics script (`//gc.zgo.at/count.js`, reporting to `liebermandashboards.goatcounter.com`), added 2026-08-12 at Marya's request to track page views and which in-page view (Lots overview / Interference matrix / Submission log) gets used. This was a considered choice, not an oversight:
+
+- GoatCounter doesn't use cookies, doesn't set persistent visitor identifiers, and doesn't do cross-site tracking — it dedupes a "unique visitor" via a same-day salted hash that's discarded, not a re-identifiable ID. See the analytics-options discussion that led here (not yet filed as a decision page; the choice and reasoning live in this conversation for now).
+- Currently hosted on GoatCounter's free tier (`liebermandashboards.goatcounter.com`); a self-hosted migration is planned once server infrastructure is confirmed (asked Chris Sweet 2026-08-12). "Individual pageviews" and non-expiring data retention are both enabled on the account specifically so that migration doesn't lose history.
+- Deployment scaffolding for the eventual self-hosted instance lives at `analytics/goatcounter/` in this repo (docker-compose.yml + notes), not yet in use.
+- This is the only external script on any of the three pages. If a second one is ever proposed, treat it with the same scrutiny — this project's "nothing to exfiltrate to" property is worth defending, not eroding by default.
 
 ## Secret handling
 
