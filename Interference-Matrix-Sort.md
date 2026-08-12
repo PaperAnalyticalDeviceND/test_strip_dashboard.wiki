@@ -31,6 +31,10 @@ The redesign moved sorting to two small dedicated buttons under the description 
 
 This is a separate, coarser sort already in `sortSelect` (`interference_asc`, ranks lots by `l.interferents.length`, how many *different* substances triggered a flag at all, not how strong any one interference was). Marya asked to keep both: the dropdown option answers "which lots have the cleanest overall interference profile," the per-substance buttons answer "which lots react worst to *this* substance specifically."
 
+## Row header links to the lot drawer
+
+The left-column cell (brand + lot number) in each matrix row is also clickable: it opens the same detail drawer as clicking the lot's card in Lots overview, via the existing `openDrawer(brand + '||' + lot)` key already used by the lot cards and the Submission log rows. Only that first cell is a click target (`td.rowhead.brandcell[data-key]`), not the whole `<tr>`, so hovering or clicking an interference data cell (which has its own tooltip) does not fire the drawer. Added 2026-08-11, same session as the per-substance sort buttons above.
+
 ## For new targets
 
 Any target built from `xts_template.html` per [Target Extension Recipe](Target-Extension-Recipe) inherits this for free, since it lives in the shared `renderMatrix()` / `SUBSTANCES` rendering rather than per-target logic.
