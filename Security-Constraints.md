@@ -28,7 +28,7 @@ Dashboards are self-contained HTML with no render-time network calls. This was o
 
 - GoatCounter doesn't use cookies, doesn't set persistent visitor identifiers, and doesn't do cross-site tracking — it dedupes a "unique visitor" via a same-day salted hash that's discarded, not a re-identifiable ID. See the analytics-options discussion that led here (not yet filed as a decision page; the choice and reasoning live in this conversation for now).
 - Currently hosted on GoatCounter's free tier (`liebermandashboards.goatcounter.com`); a self-hosted migration is planned once server infrastructure is confirmed (asked Chris Sweet 2026-08-12). "Individual pageviews" and non-expiring data retention are both enabled on the account specifically so that migration doesn't lose history.
-- Deployment scaffolding for the eventual self-hosted instance lives at `analytics/goatcounter/` in this repo (docker-compose.yml + notes), not yet in use.
+- Deployment scaffolding for the eventual self-hosted instance lives at `analytics/goatcounter/docker-compose.yml` in this repo, not yet in use. A separate, already-working piece, `analytics/goatcounter/pull_stats.py`, pulls usage stats via the GoatCounter API on a weekly schedule and commits them into git history (`analytics/goatcounter/snapshot.json`) — see [Operational Runbook](Operational-Runbook) for how it works and a debugging note from getting it running.
 - This is the only external script on any of the three pages. If a second one is ever proposed, treat it with the same scrutiny — this project's "nothing to exfiltrate to" property is worth defending, not eroding by default.
 
 ## Secret handling

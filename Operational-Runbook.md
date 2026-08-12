@@ -37,6 +37,14 @@ Automation can succeed while producing wrong data if a Google Form's question or
 
 The cloud `RemoteTrigger` routines and the local `launchd` path are superseded by GitHub Actions and are not the mechanism to reach for. See [Automation](Automation) for their status and the routine IDs recorded in the Design Notes.
 
+## GoatCounter usage-stats snapshot
+
+A separate weekly workflow, `.github/workflows/goatcounter-snapshot.yml`, pulls page-view and view-switch-event counts from the GoatCounter API (hosted account `liebermandashboards.goatcounter.com`, added 2026-08-12) and commits them to `analytics/goatcounter/snapshot.json` on `main`. It overwrites that one file each run; git history on it is the durable record, independent of GoatCounter's own retention.
+
+**Debugging note (2026-08-12):** the pull script's first live run failed with `HTTP 404` on `/api/v0/stats/total`, even though that route is confirmed to exist in GoatCounter's own source and the identical request succeeded (with a proper `401`) when run from a local machine. Ruled out: wrong endpoint path (confirmed correct against `handlers/api.go`), wrong token (confirmed the token has the `Read statistics` permission). Root cause: Python's default `urllib` User-Agent string (`Python-urllib/3.x`) appears to get blocked by hosting-level bot protection, which returns a generic `404` rather than a `403` that would have pointed at the real cause. Fix: set an explicit, descriptive `User-Agent` header on the request. If any other script in this project starts making outbound HTTP calls from a GitHub Actions runner and gets an unexplained `404` against a route that should exist, check the User-Agent first.
+
+Requires the `GOATCOUNTER_API_TOKEN` repo secret. See [Security Constraints](Security-Constraints) for why the GoatCounter script itself is a deliberate, scoped exception to the no-external-scripts rule.
+
 ## See also
 
 - [Automation](Automation) — schedule, service account, and the superseded paths
