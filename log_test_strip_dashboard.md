@@ -7,6 +7,14 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-11] ingest | Filed the expiration-date typo cleanup as a tracked to-do
+- by: MaryaLieberman via claude-code
+- Marya confirmed the newly-readable expiration dates include real tester typos, not just the display bug, and asked for a to-do list to track manual correction in the source sheets, with a check-in around next week
+- Generated the concrete list from actual current data (not projected): FTS has 6 lots with more than one recorded expiration across submissions, XTS has 2; distinguished likely typos (single outliers, plausible digit transpositions) from probably-correct-but-old dates (identical value entered independently by multiple testers, e.g. Rapid Response D805010's `5/12/2020` from 5 different people)
+- Filed as an open item in [Data-Sources](Data-Sources#known-data-quality-issue-mistyped-expiration-dates-open-tracked) with the full per-lot list, rather than a vague reminder — cross-linked from [Build-Pipeline](Build-Pipeline)'s date-handling section
+- Also flagged a likely lot-number typo (`DIAB24070801` vs `DOAB24070801`, Rapid Response) spotted during the same review, separate from the expiration issue
+- Nothing pending on the code/build side; this is purely a source-sheet data-entry cleanup. Next check-in target: 2026-08-18
+
 ## [2026-08-11] fix + ingest | Expiration dates were raw serial numbers; fixed, added post-expiration flag
 - by: MaryaLieberman via claude-code
 - Found that the `expiration` column was carried through as the raw Excel serial string and rendered as-is (e.g. `exp. 46298.0`) — only the timestamp column was ever run through `excel_serial_to_dt()`. Fixed in both `build_fts.py` and `build_xts.py`: parse at record-parsing time, format as `M/D/YYYY` for display, sort by the parsed date (not the formatted string, which sorts wrong lexicographically)
