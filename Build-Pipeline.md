@@ -35,6 +35,8 @@ The fix, and the pattern for any future date-like field: convert with `excel_ser
 
 When adding a new target or a new column to an existing one: any column that is a date in the sheet — expiration, a second timestamp, anything with "date" in its label — needs this same treatment. Don't assume a column already looks like a usable date just because it displays as a number; verify what actually renders in the built HTML, not just that the build script ran without error.
 
+Fixing the display surfaced real mistyped expiration values underneath (a lot with two different recorded expirations across submissions can't both be right). That cleanup is tracked in [Data Sources](Data-Sources#known-data-quality-issue-mistyped-expiration-dates-open-tracked) — it needs a human correcting the source sheet, not a code fix.
+
 ## Running a build standalone
 
 ```
