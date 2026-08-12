@@ -37,6 +37,7 @@ In `.github/workflows/weekly-update.yml`, add a fetch step (`fetch_drive.py` wit
 
 - [Build Pipeline](Build-Pipeline) — the modules and invariants you are extending
 - [Result Reading Logic](Result-Reading-Logic) — per-target classification differences
+- [Interference Matrix Sort](Interference-Matrix-Sort) — the per-substance sort UI a new target inherits automatically
 - [Security Constraints](Security-Constraints) — escaping obligations for new fields
 - [Automation](Automation) — adding fetch/build steps to the workflow
 - [Design Notes](website) — why the generic parser is deliberately deferred

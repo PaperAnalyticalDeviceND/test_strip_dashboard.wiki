@@ -14,6 +14,7 @@ Catalog of all wiki pages, organized by category.
 ## Build pipeline
 - [Build Pipeline](Build-Pipeline) — The network-free Python: common.py, build_fts/xts/hub, invariants
 - [Result Reading Logic](Result-Reading-Logic) — Why FTS (binary) and XTS (1-10 intensity) classify results differently
+- [Interference Matrix Sort](Interference-Matrix-Sort) — Per-substance ▲/▼ sort buttons on the interference matrix, and why not a clickable header
 - [Data Sources](Data-Sources) — The two response sheets, photo columns, and service-account access
 
 ## Operations

@@ -26,6 +26,7 @@ Start with [Architecture Overview](Architecture-Overview) for the map of the run
 ### Build pipeline
 - [Build Pipeline](Build-Pipeline) — the network-free Python build stage
 - [Result Reading Logic](Result-Reading-Logic) — per-target result classification
+- [Interference Matrix Sort](Interference-Matrix-Sort) — per-substance sort UI, inherited by future targets
 
 ### Operations
 - [Automation](Automation) — the weekly GitHub Actions rebuild

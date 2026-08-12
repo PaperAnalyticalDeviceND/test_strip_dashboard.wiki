@@ -31,4 +31,5 @@ Detection thresholds are not comparable across targets (200 ng/mL for fentanyl v
 
 - [Build Pipeline](Build-Pipeline) — where `parse_result()` and the panels are consumed
 - [Target Extension Recipe](Target-Extension-Recipe) — adapting classification for a new target
+- [Interference Matrix Sort](Interference-Matrix-Sort) — the per-substance sort UI built on top of `min_mg`/`hits`
 - [Design Notes](website) — the original lab-guidance discussion behind the 1-3 rule

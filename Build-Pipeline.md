@@ -37,6 +37,10 @@ python3 build_hub.py <fts.html> <xts.html> templates/hub_template.html <index.ht
 
 Each build script prints the record and lot count it parsed. Sanity ranges (from `prompt_fts.md` and the code): FTS around 30-40 lots and 90-110 submissions. A wildly different count (0, or 3) means something upstream broke silently; stop rather than publish. A build that processes photos but ends with zero successful photos raises `RuntimeError` rather than publishing an empty gallery, to distinguish "no working image tool" from "one corrupt file."
 
+## Hub content structure
+
+`templates/hub_template.html` is hand-edited copy plus `build_hub.py`'s stat placeholders; unlike the dashboards, its layout is an editorial choice, not something derived from the data. As of 2026-08-11, the target cards ("Choose a target") sit directly under the intro paragraph, above the "Why we test" / "What we test" / "A note on terms" copy, so a visitor reaches the FTS/XTS links without scrolling. An earlier "Anatomy of a test strip" figure + heading was removed from the hub for the same reason (it pushed the cards down); Marya's intent is a possible separate deep-dive page for that kind of explainer content later, not necessarily back on the hub.
+
 ## See also
 
 - [Architecture Overview](Architecture-Overview) — where this stage sits in the whole system
