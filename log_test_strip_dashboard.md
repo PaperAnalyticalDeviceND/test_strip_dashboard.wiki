@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-11] update | Matrix row headers link to the lot drawer
+- by: MaryaLieberman via claude-code
+- Made the brand/lot cell in each interference-matrix row clickable, opening the same detail drawer as clicking the lot's card in Lots overview (reuses the existing `openDrawer(brand||lot)` key); scoped to the row-header cell only so the interference data cells stay non-interactive
+- Applied identically to both `fts_template.html` and `xts_template.html`
+- Updated [Interference-Matrix-Sort](Interference-Matrix-Sort) with a new section documenting this
+- Pushed to `main` (7020482), triggered `weekly-update` via `workflow_dispatch` for a full live rebuild (run 31553325280), and verified the change on the published `gh-pages` output
+
 ## [2026-08-11] ingest | Per-molecule interference sort + hub layout simplification
 - by: MaryaLieberman via claude-code
 - Replaced the whole-header click-to-sort on the interference matrix with two small ▲/▼ buttons under each substance (sorts lots by strength of interference from that specific molecule; strongest first on ▲, untested lots always last), after Marya found the header-click version unintuitive and it risked shadowing the existing Wikipedia structure links in the same cell
