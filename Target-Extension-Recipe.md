@@ -21,6 +21,7 @@ Copy `build_xts.py` and `templates/xts_template.html`, not the FTS ones. `build_
 3. **Result classification** — adapt `parse_result()` / the panel logic to the new strip's encoding. Encoding differs by strip brand, not just by target. A drug *class* (benzos, nitazenes) needs several model molecules as a panel rather than one headline rate. See [Result Reading Logic](Result-Reading-Logic).
 4. **Detection thresholds and sample conditions** — set by the product's own clinical/forensic relevance, not a shared scale. XTS compares DI vs hard tap water; a new target may or may not.
 5. **Escape any new field** you render. This is mandatory. See [Security Constraints](Security-Constraints).
+6. **Keep the HTML document skeleton intact** — `<!doctype html>`/`<head>` with `<meta charset>` and `<meta name="viewport" content="width=device-width, initial-scale=1">`/`<title>`, `<body>`...`</body></html>`. `xts_template.html` has this as of 2026-08-11; verify it's still there after copying, and check the result at an actual mobile width (not just a narrower desktop window) rather than assuming it. See [Build Pipeline](Build-Pipeline#every-template-needs-a-real-html-document-skeleton) — a prior version of both dashboard templates silently lacked this and rendered zoomed-out on phones for some time before it was caught.
 
 ## Wire it into the hub
 

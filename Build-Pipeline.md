@@ -41,6 +41,30 @@ Each build script prints the record and lot count it parsed. Sanity ranges (from
 
 `templates/hub_template.html` is hand-edited copy plus `build_hub.py`'s stat placeholders; unlike the dashboards, its layout is an editorial choice, not something derived from the data. As of 2026-08-11, the target cards ("Choose a target") sit directly under the intro paragraph, above the "Why we test" / "What we test" / "A note on terms" copy, so a visitor reaches the FTS/XTS links without scrolling. An earlier "Anatomy of a test strip" figure + heading was removed from the hub for the same reason (it pushed the cards down); Marya's intent is a possible separate deep-dive page for that kind of explainer content later, not necessarily back on the hub.
 
+## Every template needs a real HTML document skeleton
+
+`fts_template.html` and `xts_template.html` were, until 2026-08-11, just a bare `<style>` block followed by content — no `<!doctype html>`, no `<html>`/`<head>`/`<body>`, no `<meta charset>`, no `<meta name="viewport">`, no `<title>`. Browsers silently patch this into a valid document via HTML5 parse-error recovery (implicitly opening `<html><head><body>`), so it rendered and nothing looked broken in a normal desktop browser window. But **without an explicit `<meta name="viewport" content="width=device-width, initial-scale=1">`, mobile browsers default to a virtual ~980px-wide viewport** and render the page zoomed out, forcing a pinch-to-read layout on an actual phone. `hub_template.html` already had the correct skeleton (it was built later, from scratch); the two dashboard templates did not, and the gap went unnoticed until someone actually checked the site on a phone-width viewport rather than just resizing a desktop browser window.
+
+Any new target template must open with:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><Target> Lot Characteristics — Lieberman Lab</title>
+<style>
+  ...
+</style>
+</head>
+<body>
+```
+
+and close with `</body>\n</html>` at the end of file, after the closing `</script>`.
+
+**How to actually verify this**, since a maximized desktop browser will not reveal the bug: resize the viewport to a real mobile width (375px is a reasonable phone baseline) and confirm `window.innerWidth` reads that value back, not ~980. Resizing a desktop browser window narrower is not equivalent — that only triggers CSS media queries, it does not test whether the viewport meta tag itself is present and correct.
+
 ## See also
 
 - [Architecture Overview](Architecture-Overview) — where this stage sits in the whole system
