@@ -7,6 +7,17 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-12] ingest | Added privacy-respecting analytics (GoatCounter)
+- by: MaryaLieberman via claude-code
+- Marya asked about tracking usage of the hub/FTS/XTS pages; discussed options (GitHub's built-in repo Traffic tab vs. a small analytics script) and recommended a cookieless, non-identifying tool over Google Analytics given the site's audience
+- Marya chose to self-host GoatCounter; since that needs a persistent server this project doesn't have, asked her to check with Chris Sweet about existing infrastructure, and prepared deployment scaffolding (`analytics/goatcounter/docker-compose.yml`) in the meantime
+- Marya opted to start on GoatCounter's hosted free tier now (account `liebermandashboards.goatcounter.com`) and migrate to self-hosting later; confirmed migration is supported (export/import) as long as "Individual pageviews" is enabled from the start, which it is, along with non-expiring data retention, specifically so the later migration won't lose history
+- Added the tracking script to all three pages (hub, FTS, XTS) and a custom event fired on each in-page view switch (Lots overview / Interference matrix / Submission log) on FTS and XTS, so usage data covers which view is popular, not just page loads
+- Verified locally (script loads, `window.goatcounter.count()` fires without error on each view switch) before pushing
+- Documented this as a deliberate, scoped exception to the project's "no render-time network calls" static-page design in [Security-Constraints](Security-Constraints)
+- Pushed to `main` (d87dd43), triggered `weekly-update` via `workflow_dispatch` for a full live rebuild (run 31609089902), and verified the tracking script is present in the published `gh-pages` output for all three pages
+- Noted: a second GoatCounter site for `drug_trash_dashboard` is planned once that project has pages to track; not set up yet since nothing exists there to instrument
+
 ## [2026-08-11] query + ingest | Scanned for lot-number and brand-name typos
 - by: MaryaLieberman via claude-code
 - Marya asked to extend the typo review to lot numbers and brand names after the DIAB/DOAB finding
