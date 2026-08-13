@@ -20,6 +20,8 @@ Two defenses, both required:
 
 **Any new field added to a template must be escaped the same way. This is not optional.** If you add a new report format that is ever embedded raw into HTML, run it through `embed_json_in_script()` or the JS `esc()`. See [Target Extension Recipe](Target-Extension-Recipe).
 
+A recent example of applying this correctly: the 2026-08-12 lot-summary feature (see [Build Pipeline](Build-Pipeline#lot-summary-plain-language-notes-aware-word-capped-but-not-note-truncating)) surfaces real tester free-text notes verbatim inside a summary sentence injected via template-literal `innerHTML` — exactly the shape of the original XSS. Each note is passed through `esc()` individually before being joined into the sentence.
+
 ## Static pages, strict CSP — one deliberate exception as of 2026-08-12
 
 Dashboards are self-contained HTML with no render-time network calls. This was originally shaped by the claude.ai Artifact CSP (which blocks external requests entirely), so all data and photos are baked in at build time. The property still holds on GitHub Pages and is worth preserving: no live API, no remote images, nothing to exfiltrate to.

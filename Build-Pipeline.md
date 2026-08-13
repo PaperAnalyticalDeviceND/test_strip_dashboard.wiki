@@ -75,6 +75,23 @@ and close with `</body>\n</html>` at the end of file, after the closing `</scrip
 
 **How to actually verify this**, since a maximized desktop browser will not reveal the bug: resize the viewport to a real mobile width (375px is a reasonable phone baseline) and confirm `window.innerWidth` reads that value back, not ~980. Resizing a desktop browser window narrower is not equivalent — that only triggers CSS media queries, it does not test whether the viewport meta tag itself is present and correct.
 
+## Two photo columns per target, merged into one gallery
+
+As of 2026-08-12, both sheets have a second photo-upload question (the strips themselves, not just product/packaging), which testers had been filling in the whole time but the build scripts never read. `build_fts.py` (`COL['strip_photos']=51`, column AZ) and `build_xts.py` (`COL['strip_photos']=71`, column BT) now merge both columns' comma-separated URLs into the same per-record `photos` list in `parse_records()` — everything downstream (`build_photos_by_lot()`, the gallery, hash-based dedup, the reconciled `n_photos` badge) treats the two sources identically. See [Data Sources](Data-Sources#photo-handling-notes) for the dedup/reconciliation details and the page-size consequence of embedding twice as many photos.
+
+## Lot summary: plain-language, notes-aware, word-capped but not note-truncating
+
+Each lot's drawer includes an auto-generated summary sentence (`lotSummary(l)` in both templates), built entirely from already-computed real numbers and — as of 2026-08-12 — real tester free text, never fabricated or LLM-generated at render time:
+
+- **Ratios, not percentages** (`fmtRatioPhrase()`): "all 25 samples" / "none of 5 samples" / "about 2 out of ten samples" instead of "8.0%". Marya's framing: the summary is for someone who doesn't want to parse numbers or jargon — the drawer's own stat panels are right there if someone does want the precise percentage.
+- **A negative-fentanyl caveat**: when an FTS lot detected fentanyl in none of its samples, the summary appends "(any visible test line is scored as a negative result)" so a 0% rate doesn't read as a broken strip — it's restating the sheet's own scoring rule (Positive = only control line visible; any visible test line, however faint, is Negative).
+- **Notable tester notes, surfaced verbatim**: `notableNotesForLot()` filters each lot's free-text notes (already parsed per submission, see the `notes`/`other_notes` COL entries) against a keyword list (`faint`, `feint` — the common misspelling shows up for real in the sheet — `intensity`, `invalid`, `false positive/negative`, `mismatch`, `double check`, etc.), so routine methodology notes ("used DI water") don't clutter the summary but a tester flagging a faint line or a lot-number mismatch does. Matching notes are deduped (the same sheet has one note copy-pasted across 5 submissions) and prefixed "Testers comment that...". **These are escaped with `esc()`** before going into the summary string, same as every other free-text field — see [Security Constraints](Security-Constraints#every-user-submitted-field-is-hostile).
+- **Word cap applies to the computed-stats portion only, not tester notes**: the numeric/interferent sentence is capped at 50 words (truncated with "…" if longer), but a notable tester note is always appended in full afterward, uncapped — Marya's explicit call: a genuinely useful but slightly-long tester comment shouldn't get chopped off mid-sentence just because the stats portion used up the budget.
+
+## Highlighting high-volume lots
+
+Lots with ≥25 total strips tested (`HIGH_VOLUME_THRESHOLD` in both templates; XTS sums the three true-positive panels + true-negative runs, FTS sums fentanyl + water runs) get a visibly thicker colored border and a small "N strips" badge on both the lot card and its drawer — a quick visual signal for which lots have enough data to be trustworthy versus which are still thin.
+
 ## See also
 
 - [Architecture Overview](Architecture-Overview) — where this stage sits in the whole system
