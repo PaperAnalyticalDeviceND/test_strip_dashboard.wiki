@@ -62,11 +62,15 @@ After fixing the serial-number display bug (see [Build Pipeline](Build-Pipeline#
 - FTS, Rapid Response: `DIAB24070801` / `DOAB24070801` → `DIAB24070801` no longer appears; all its submissions now land under `DOAB24070801`.
 - FTS, Topaz Diagnostic(s): `FYL 241002-s` / `FYL2410002-s` → both now consolidated under `FYL2410002-S`, with 5 submissions (up from the previous split).
 
-**Still open** — not yet corrected, worth another pass:
+**Also fixed, per Marya directly (2026-08-13, after minor spreadsheet edits she made following the pass above)**:
 
-- FTS brand name: **"Topaz Diagnostic" vs "Topaz Diagnostics"** is still split — as of 2026-08-13 it now shows up on *different* lots than originally flagged (`FYL2407005-S` and `FYL2410001-S` under "Topaz Diagnostic"; `FYL2410002-S` under "Topaz Diagnostics"). The lot-number typo that originally surfaced this got fixed, but the underlying brand-spelling inconsistency itself did not.
+- FTS brand name: **"Topaz Diagnostic" vs "Topaz Diagnostics"** — corrected in the source sheet.
+- XTS, Rapid Response: `DOAB24030002` / `DOAB24030003` — the previously day/month-swapped-looking expirations (`3/10/2026` vs `10/3/2026`) are now correct; Marya confirmed these are not a date typo after all.
+
+**Still open**:
+
 - XTS, WHPM: `F080230116` / `F0808230116` — still two separate lots (1 and 3 submissions respectively as of 2026-08-13), neither with a recorded expiration to cross-check. Same tester, same day, near-identical string — still the strongest untouched candidate.
-- XTS, Rapid Response: `DOAB24030002` / `DOAB24030003` — still two separate lots; their expirations (`3/10/2026` vs `10/3/2026`) still look day/month-swapped, exactly as noted 2026-08-11.
+- XTS, Rapid Response: `DOAB24030002` / `DOAB24030003` **lot numbers** (as opposed to their now-fixed expirations, above) — Marya's note: these were transcribed from Anita's handwritten lab notes, not typed directly by the tester, so the lot-number field itself (whether these are really two distinct lots or a transcription split of one) still needs independent verification against the handwritten source. Different failure mode than the typo-scanning above — a correct transcription of an ambiguous or unclear handwritten lot number can still be "wrong" relative to the physical strip's real lot number.
 
 **Not re-checked / likely fine as-is** (lower-priority, plausibly-genuine-different-lots candidates from 2026-08-11, not re-verified in this pass): FTS Safe Strips `A221240501`/`A221240901`; FTS TN Scientific `TN202410`/`TN202408` (each individually now has one consistent expiration, see above — this pair is about whether the two are secretly the same lot, a separate question); XTS Rapid Response `DOAB25050010`/`DOAB25050012` (still share the identical `5/13/2028` expiration, unchanged).
 

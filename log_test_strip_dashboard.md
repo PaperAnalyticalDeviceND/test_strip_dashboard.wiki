@@ -7,6 +7,12 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-13] update | Topaz and Rapid Response date fixes confirmed; lot-number provenance flagged
+- by: MaryaLieberman via claude-code
+- Marya made further minor spreadsheet edits after the previous pass and reported two more fixes directly (not independently re-verified against a fresh sheet fetch in this update, since the next scheduled/triggered rebuild will pick them up): the "Topaz Diagnostic"/"Topaz Diagnostics" brand-name split is corrected, and XTS `Rapid Response` `DOAB24030002`/`DOAB24030003`'s previously day/month-swapped-looking expirations are confirmed correct as recorded (not a typo after all)
+- New open item, a different failure mode than the typo-scanning used so far: Marya noted the `DOAB24030002`/`DOAB24030003` **lot numbers** themselves were transcribed from Anita's handwritten lab notes rather than typed directly by the tester, so whether these are genuinely two distinct lots (vs. a transcription split of one) still needs checking against the handwritten source — a correct transcription of ambiguous handwriting can still not match the strip's real lot number
+- Updated [Data-Sources](Data-Sources#known-data-quality-issue-possible-lot-number-and-brand-name-typos-partly-fixed-2026-08-13-some-still-open) to move these two items from "still open" to "fixed," and added the handwritten-provenance caveat as its own open item
+
 ## [2026-08-13] ingest | Lot summaries, high-volume highlight, second photo column, dedup, size fix
 - by: MaryaLieberman via claude-code
 - Marya asked for five changes: investigate a "night mode" hard-to-read report, add a ≤50-word lot summary to each drawer, highlight lots with ≥25 strips tested, move the interference-matrix legend above the table, and rename FTS's "Fentanyl detection"/"True negative" labels to "True positive 200 ng/mL fentanyl"/"True negative DI water" for parallelism
