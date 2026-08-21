@@ -7,6 +7,15 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-21] update | Version tracking added to FTS/XTS footers
+
+- by: MaryaLieberman via claude-code
+- Marya asked to start tracking a version number in each dashboard's footer, format `major.minor` starting at `1.1`, bumped by hand (major for a redesign/new-view/data-model change, minor for smaller updates) — then clarified this project's counter should be separate from drug_trash_dashboard's own, not shared, since it's a different project
+- Added `DASHBOARD_VERSION = '1.1'` to `common.py`, shared by both `build_fts.py` and `build_xts.py` so FTS and XTS carry one number between them (they're the same "lot checking dashboard" project). Flows through each build's returned data dict into the footer as "Dashboard vX.Y" via a small `#versionNote` span, same `DATA.*`-driven pattern the rest of each page already uses
+- **Not yet verified against a real render** — no xlsx/photo source data on hand this session to run `build_fts.py`/`build_xts.py` end-to-end. Checked what could be checked without that: Python syntax valid on all three edited `.py` files, HTML tag balance intact on both templates, and confirmed `inject_into_template`'s `__DASHBOARD_DATA__` replacement is agnostic to which keys are in the data dict (so this is purely additive, doesn't touch existing behavior). Worth a real visual check on the next actual data pull/rebuild, scheduled or manual
+- Pushed directly to `main` (`ce76315`) — this only affects the next `weekly-update` run (schedule-triggered, not push-triggered), so the live site was unaffected by the push itself
+- Updated [Publishing-Model](Publishing-Model) with the versioning convention
+
 ## [2026-08-13] ingest | Comparative "fit for use" scoring, condensed summaries, expiration awareness
 - by: MaryaLieberman via claude-code
 - Marya asked the lot summary to say not just how a lot performed in absolute terms but how it compares to other lots ("better than most" / "has weaknesses compared to most"), without naming specific competing brands or lots. Asked her to pin down the scoring methodology before building it (an evaluative claim about specific commercial products deserved more care than a wording tweak): she specified detection clarity (not just rate — whether positive reads are clean or faint/ambiguous) and interference resistance weighted by how common each interferent's problem is, explicitly excluding true-negative rate as "not distinguishing" since almost every lot reads plain water correctly
