@@ -10,6 +10,10 @@ tags: [publishing, github-pages, hosting]
 
 Where the dashboards are served, and the migration that the [Design Notes](website) predate.
 
+## Version tracking (added 2026-08-21)
+
+`DASHBOARD_VERSION` in `common.py` (currently `1.1`), shared by `build_fts.py` and `build_xts.py`. Format `major.minor`, bumped by hand: major for a redesign/new-view/data-model change, minor for a smaller one (filter, sort, copy, bugfix). One number for both FTS and XTS — they're the same project sharing this build module. Displayed as "Dashboard vX.Y" in each page's footer. Deliberately a **separate counter from `drug_trash_dashboard`'s own version** — confirmed explicitly with Marya, not shared even though the two projects are visually related siblings.
+
 ## Current model: GitHub Pages
 
 The three built files are published to the `gh-pages` branch of `PaperAnalyticalDeviceND/test_strip_dashboard` and served by GitHub Pages at:
