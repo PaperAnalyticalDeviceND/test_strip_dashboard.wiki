@@ -7,6 +7,15 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-24] update | v1.2 (hub version/date display); intake form reconciled against real Sheet
+
+- by: MaryaLieberman via claude-code
+- Two more same-day follow-ups.
+- **v1.2 bump**: Marya asked to record the accumulated changes as v1.2 with a date, on the live site. `DASHBOARD_VERSION` bumped 1.1 &rarr; 1.2 in `common.py` (shared by FTS/XTS). The hub page had no version/date display at all before this &mdash; `build_hub.py` now computes "Dashboard vX.Y &middot; updated <Month D, Year>" and injects it via a new `__HUB_VERSION_NOTE__` placeholder in `hub_template.html`'s footer. Triggered the real `weekly-update` workflow (needs live Sheets access, can't run locally) and verified live on both `gh-pages` and the public `padproject.info` URL directly, not just assumed from a successful CI run
+- **Intake form reconciled against reality**: Marya finished building the Form/Sheet and asked to confirm access and check for differences from the draft. Found and fixed two real discrepancies against the actual header row and two real test submissions already in the sheet &mdash; the BOLO branch's match string was wrong (would have silently dropped every real BOLO submission, not crashed) and the form has an Expiration-date field the draft didn't, shifting later columns by one. See [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) for the full comparison and fix
+- Pushed to `main` (`127437d` v1.2, `4659604` intake reconciliation); wiki committed locally (not pushed)
+- Updated [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) (new reconciliation section, two revisit triggers resolved/updated)
+
 ## [2026-08-24] update | Hub card, allow-list access decision, GoatCounter flakiness fix, usage-stats artifact drift repair
 
 - by: MaryaLieberman via claude-code
