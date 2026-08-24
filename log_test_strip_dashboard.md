@@ -7,6 +7,17 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-24] update | Progress tracker live; excel_serial_to_dt hardened against malformed input
+
+- by: MaryaLieberman via claude-code
+- Marya gave the intake sheet's file ID, matching what this session had independently found via the Drive connector. Wired `build_progress.py` into `.github/workflows/weekly-update.yml` (new fetch step, no `--photo-column`; positioned after "Build XTS," before "Build hub," which now requires `progress.html` as an argument rather than treating it as optional)
+- **Caught before it shipped broken**: the publish step's `git add` list is hardcoded per file, not a glob follow-through — `progress.html` would have built successfully and been copied into the `gh-pages` worktree but never committed, silently absent from the live site despite a green build. Added it to the list before the first real run
+- Promoted the hub's progress-tracker card from a static "Coming soon" placeholder to a real live link with real stats
+- **Triggered the actual weekly-update workflow** (needs live Sheets access, no local equivalent) — succeeded on the first real run, confirming Marya's service-account sharing was already correct. Verified live on `gh-pages` and the public `padproject.info` URL directly: hub shows "53 lots tracked, 7 fully tested, 1 on the lookout," matching `progress.html`'s own embedded data exactly
+- **Security hardening, per Marya's explicit request** to check the intake pipeline against malicious/malformed spreadsheet entries now that a wider group (allow-listed students, not just Marya) can write into a sheet this pipeline reads. Audited both real surfaces: confirmed (not assumed) that DOM rendering was already correctly escaped and JSON embedding already used the `</script>`-safe helper; found and fixed a real crash-shaped gap in `common.excel_serial_to_dt()` — "inf"/"nan"/an absurd number in any date cell crashed the *entire* weekly build (shared by FTS/XTS too, not just this new page), not just the one bad row. Also added a sanity bound on quantity-received parsing
+- Pushed to `main` (`04a7a11`); wiki committed locally (not pushed)
+- Updated [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) (go-live section, hardening section) and [Build Pipeline](Build-Pipeline) (`excel_serial_to_dt()` crash-fix note)
+
 ## [2026-08-24] update | v1.2 (hub version/date display); intake form reconciled against real Sheet
 
 - by: MaryaLieberman via claude-code
