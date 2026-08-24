@@ -39,4 +39,7 @@ Start with [Architecture Overview](Architecture-Overview) for the map of the run
 ### Extending
 - [Target Extension Recipe](Target-Extension-Recipe) — adding a new target dashboard
 
+### Features
+- [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) — per-strip-type completion checklist, lot-intake form, be-on-the-lookout list
+
 See the [Index](index_test_strip_dashboard) for the full catalog and [SCHEMA](SCHEMA_test_strip_dashboard) for wiki conventions.

@@ -123,3 +123,4 @@ Lots with ≥25 total strips tested (`HIGH_VOLUME_THRESHOLD` in both templates; 
 - [Result Reading Logic](Result-Reading-Logic) — why FTS and XTS classify results differently
 - [Security Constraints](Security-Constraints) — the escaping the templates and `common.py` enforce
 - [Design Notes](website) — historical rationale for the static, compute-from-raw design
+- [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) — extends this pipeline's output (new `by_level`/photo-`kind` fields) to feed a new page

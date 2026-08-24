@@ -43,3 +43,4 @@ In `.github/workflows/weekly-update.yml`, add a fetch step (`fetch_drive.py` wit
 - [Security Constraints](Security-Constraints) — escaping obligations for new fields
 - [Automation](Automation) — adding fetch/build steps to the workflow
 - [Design Notes](website) — why the generic parser is deliberately deferred
+- [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) — reuses this page's hardcoded-per-strip-type convention for its own completion-rules config

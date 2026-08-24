@@ -1,7 +1,7 @@
 ---
 type: concept
 up: "[[Architecture-Overview]]"
-related: ["[[Publishing-Model]]", "[[Operational-Runbook]]", "[[Data-Sources]]"]
+related: ["[[Publishing-Model]]", "[[Operational-Runbook]]", "[[Data-Sources]]", "[[Lot-Checking-Progress-Tracker]]"]
 criticizes: "[[website]]"
 tags: [automation, github-actions, scheduling]
 ---
@@ -33,6 +33,7 @@ The GitHub Actions path avoids all of that: no per-run permission popup, no mach
 
 ## Revisit triggers
 
+- **Lot Checking Progress Tracker's fetch+build step is not wired in yet.** `build_progress.py`/`completion_rules.py` exist and are verified locally (see [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker)), but adding the step needs a real intake-sheet ID and Form URL that don't exist until Marya creates the Form — wiring it with a placeholder ID now would break this whole workflow's weekly run, not just the new page. Once she does: a fetch step (no `--photo-column`) and a `build_progress.py` call, both after "Build XTS" and before "Build hub."
 - If a third target is added, mirror the fetch+build steps in the workflow (see [Target Extension Recipe](Target-Extension-Recipe)).
 - If the service account loses sheet/photo access, fetch fails at step `Fetch ... from Google Drive`. See [Operational Runbook](Operational-Runbook).
 - If the Google Form question order changes, the hardcoded columns go stale silently even though automation still "succeeds." See [Build Pipeline](Build-Pipeline).

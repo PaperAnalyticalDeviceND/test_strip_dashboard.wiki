@@ -1,7 +1,7 @@
 ---
 type: entity
 up: "[[Architecture-Overview]]"
-related: ["[[Automation]]", "[[Build-Pipeline]]", "[[Security-Constraints]]"]
+related: ["[[Automation]]", "[[Build-Pipeline]]", "[[Security-Constraints]]", "[[Lot-Checking-Progress-Tracker]]"]
 tags: [google-drive, sheets, service-account, data]
 ---
 
@@ -19,6 +19,10 @@ Lab members and outside labs log lot-testing results through Google Forms; each 
 | XTS (xylazine) | `1qYtKDqcohHx9rJ3bx4wJ6injxoIY592twVzGwKtEzg4` | 10, 71 | K (product/packaging), BT (strips) |
 
 Each sheet has two photo-upload questions — one for product/packaging, one for the strips themselves — merged into the same per-lot gallery at build time (`build_fts.py`/`build_xts.py`, see [Build Pipeline](Build-Pipeline#two-photo-columns-per-target-merged-into-one-gallery)). As of 2026-08-12, `--photo-column` on `scripts/gha/fetch_drive.py` is repeatable, and `.github/workflows/weekly-update.yml` passes both columns for each target. The photo columns hold comma-separated Drive URLs/IDs; `fetch_drive.py` dedupes IDs across all specified columns before downloading.
+
+## Planned third sheet: lot intake (not yet created)
+
+A new "lot intake" Google Form/Sheet is planned for the [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) (2026-08-23) — students log a lot when it's received in the lab, or request a brand/lot to purchase. Not yet created; no sheet ID exists to record here yet. When it is, it should reuse the **existing** service account (share the new sheet with the same `...@<project>.iam.gserviceaccount.com` address already granted on the FTS/XTS sheets/folders below) rather than provisioning a new one — same lab, same kind of data, no reason for a second identity to manage. Unlike FTS/XTS, this sheet has no photo columns (`--photo-column` on `fetch_drive.py` is optional as of the progress-tracker change, specifically for this case).
 
 ## How the pipeline authenticates
 

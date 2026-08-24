@@ -29,5 +29,8 @@ Catalog of all wiki pages, organized by category.
 ## Extending
 - [Target Extension Recipe](Target-Extension-Recipe) — Adding medetomidine / benzodiazepines / nitazenes
 
+## Features
+- [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) — Per-strip-type completion checklist page, fed by a new lot-intake Google Form; also carries the "be on the lookout" list
+
 ## Design narrative (historical)
 - [Design Notes](website) — Original rationale snapshot; parts superseded by Automation and Publishing Model
