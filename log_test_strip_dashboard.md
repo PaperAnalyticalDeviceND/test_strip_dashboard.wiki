@@ -7,6 +7,17 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-24] update | Hub form-link card, table-rows redesign, GitHub Actions billing block found and reported
+
+- by: MaryaLieberman via claude-code
+- Three more same-day threads, the last a real operational problem outside this repo's control.
+- **Hub "Log a new lot" card**: Marya sent the intake Form's responder (viewform) link, explicitly restricted to students she's shared it with — confirmed it was the fill-out link, not the edit link (publishing the latter would have handed out edit access), and added it as a second card in the hub's "Lab tools" section, opening in a new tab
+- **Lots view redesigned as a table**: Marya asked to try rows instead of cards. Replaced `.lot-grid`/`.lot-card` with a table (same pattern as the FTS/XTS dashboards' own submission-log table), one row per lot — Brand/Lot/Status/Target(s)/True negative/Interferences/Photos/Received/dashboard-link columns, multi-target strips (XTS) stacking their targets in one cell instead of needing variable columns, the old chip-row's color coding carried over as colored text, and the "needs a lower-concentration follow-up" note now a native tooltip instead of a printed line
+- **GitHub Actions billing block found, diagnosed, and (partially) fixed**: a `weekly-update` retrigger (to publish the two changes above) failed with an account-level "recent account payments have failed" error, not a code problem — confirmed by retrying `goatcounter-snapshot` too (same error) and checking run history (last success 12:03 UTC, first failure 12:58 UTC the same day). Marya doesn't control this account's billing, so nothing here can resolve it directly. She asked whether the new GoatCounter workflow itself could be the cause — checked rather than assumed: it wasn't (a ~10-second job), but the investigation surfaced a real, unrelated cost problem worth fixing regardless: `test-harness` (tests the `llm-wiki-memory-template` tooling, unrelated to the dashboards) ran 9 times that day alone, each a 7-job matrix with 2 macOS jobs (10x a Linux minute), triggered by dashboard-only commits that couldn't affect anything it tests. Added a `paths-ignore` filter (exclude list, not include — fails safe) and a `concurrency`/`cancel-in-progress` group; left the macOS/old-git-version matrix legs themselves alone since each is documented as covering a real field regression. Verified the new YAML is valid (GitHub scheduled all 7 jobs correctly on the next push, still blocked only by the same billing error)
+- Prepared a short summary for Chris Sweet (org's apparent GitHub admin, see [Automation](Automation)) to pass along, since this session has no way to reach another person's Claude session directly (no reachable agents) and no email-sending tool
+- Pushed to `main` (`90ed23b` hub card, `4335cbc` table redesign, `c070a58` test-harness scoping); wiki committed locally (not pushed)
+- Updated [Automation](Automation) (new billing-block section, resolved a stale revisit trigger about the progress tracker not being wired in — it has been, since the entry below)
+
 ## [2026-08-24] update | Progress tracker live; excel_serial_to_dt hardened against malformed input
 
 - by: MaryaLieberman via claude-code
