@@ -7,6 +7,15 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-08-24] update | test-harness made manual-only, per James (CRC)
+
+- by: MaryaLieberman via claude-code
+- James (CRC programmer) reviewed the billing-block situation and suggested deleting `.github/workflows/test-harness.yml` outright from both dashboard repos — he'd looked through commits and found no evidence the wiki-tooling tests had ever caught anything useful here
+- Checked the actual numbers across **both** repos before agreeing: the tooling this harness tests (`scripts/lib`, `scripts/test`, `scripts/*.sh`, `llm-wiki.md`) has been touched exactly once in each repo's entire history — the initial setup commit, never since — while the automatic push/PR trigger had fired the workflow 23 times in each repo, almost entirely from unrelated dashboard commits. James's read held up, precisely
+- Marya's call: keep the file, not delete it, but make it `workflow_dispatch`-only — same zero ongoing cost as deletion, but still runnable by hand before ever invoking `scripts/update-from-template.sh` again. This supersedes the `paths-ignore`/`concurrency` scoping from earlier the same day (moot once nothing triggers automatically), applied identically to both `test_strip_dashboard` and `drug_trash_dashboard`
+- Pushed to `main` in both repos (`test_strip_dashboard` `aaa7389`, `drug_trash_dashboard` `b605520`); wiki committed locally (not pushed)
+- Updated [Automation](Automation) (revised the billing-block section with the superseding fix, new revisit trigger for the manual-run scenario)
+
 ## [2026-08-24] update | Hub form-link card, table-rows redesign, GitHub Actions billing block found and reported
 
 - by: MaryaLieberman via claude-code
