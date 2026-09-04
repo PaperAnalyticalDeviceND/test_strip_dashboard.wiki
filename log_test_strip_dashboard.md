@@ -7,6 +7,19 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-09-04] ingest | Unified BOLO merge: "report an interference / suggest a product" form feeds the progress tracker's BOLO list
+
+- by: MaryaLieberman via claude-code
+- Marya asked for the separate, previously-unwired "report an interference, or suggest a product" hub form to feed the same BOLO list as the intake form's purchase-request branch, tagged with arrival time and source, sortable/filterable, with input sanitized against malformed/adversarial entries. Mid-build she also asked for a "has the lab actually acquired this yet" status distinct from a plain BOLO flag, plus latency tracking (report → acquired → first tested)
+- Located the form's response sheet (`15wZHFE13Q77jpNlcT_8OOcwOkIridAiVprVV3Hqd6s4`, "Lot checking feedback form (Responses)") after title/full-text Drive search came up empty; Marya provided the ID directly after an `AskUserQuestion` was dismissed
+- `build_progress.py` gained `parse_feedback_rows()` (branch detected by which column-group is populated — cols 5–11 interference report, 12–17 product suggestion — not by matching the "What are you reporting?" text, avoiding a repeat of the `BRANCH_BOLO` text-mismatch near-miss from 2026-08-24), `match_registry()`/`bolo_status()` (looks every BOLO entry up against the same merged lot registry `merge_lots()` builds; four statuses: `not_yet_acquired`, `received`, `tested`, `in_lab_reported`), and `build_bolo_entries()` unifying all three sources (intake purchase requests, feedback interference reports, feedback product suggestions) into one flat, sortable list with signed latency-in-days fields
+- New `common.sanitize_text()` (strip control characters, cap length at 800 chars) applied to every free-text field on both form parsers — defense-in-depth alongside the existing `esc()`/`embed_json_in_script()` XSS defenses, guarding against a different failure (a garbled/giant paste bloating the page), not XSS itself
+- `progress_template.html`'s "Be on the lookout" tab rebuilt from a plain card list into a table with its own toolbar (search, Type filter, Status filter, sort) — kept as a tab on the existing page rather than a new URL, interpreting "separate BOLO view" as "give it real UI," not a new page
+- Verified against Marya's two real test submissions (both exercise the "no registry match" path) plus three targeted synthetic cases built with `openpyxl` (a `brand_only` match, an `exact` match against a real dashboard lot giving `status: tested` and a correctly negative `days_report_to_test: -782`, and a 900-char garbled field confirming `sanitize_text()` truncates) and one row with `<script>`/`<img onerror>`/quote/ampersand payloads across every free-text field — rendered in a real local browser via a temporary `python3 -m http.server`, confirmed inert as plain text, zero console errors, search/filter/sort/mobile-viewport all functional
+- `weekly-update.yml` gained a "Fetch lot-feedback response sheet" step (no `--photo-column`) and `build_progress.py`'s call gained the new `feedback.xlsx` argument; no new output file, so no publish-step `git add` list to update this time
+- Updated [Lot-Checking-Progress-Tracker](Lot-Checking-Progress-Tracker) (new "Unified BOLO merge" section) and [Security-Constraints](Security-Constraints) (documented `sanitize_text()` as a third, distinct defense)
+- Local code changes made, not yet pushed to `main` or triggered live — pending Marya's review
+
 ## [2026-08-24] update | test-harness made manual-only, per James (CRC)
 
 - by: MaryaLieberman via claude-code

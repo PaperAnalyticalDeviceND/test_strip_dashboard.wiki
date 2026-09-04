@@ -20,6 +20,8 @@ Two defenses, both required:
 
 **Any new field added to a template must be escaped the same way. This is not optional.** If you add a new report format that is ever embedded raw into HTML, run it through `embed_json_in_script()` or the JS `esc()`. See [Target Extension Recipe](Target-Extension-Recipe).
 
+**A third defense, added 2026-09-04 for the unified BOLO merge** (see [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker#unified-bolo-merge-report-an-interference--suggest-a-product-2026-09-04)): `common.sanitize_text()` strips non-printable control characters and caps free-text field length (default 800 chars, with an ellipsis) server-side, before a field is even embedded. This is not an XSS defense — `esc()`/`embed_json_in_script()` already cover that — it guards against a different failure shape: a pathologically long or garbled paste bloating the page or breaking a table layout. Applied to every free-text field on both the intake form's and the feedback form's parsers.
+
 A recent example of applying this correctly: the 2026-08-12 lot-summary feature (see [Build Pipeline](Build-Pipeline#lot-summary-plain-language-notes-aware-word-capped-but-not-note-truncating)) surfaces real tester free-text notes verbatim inside a summary sentence injected via template-literal `innerHTML` — exactly the shape of the original XSS. Each note is passed through `esc()` individually before being joined into the sentence.
 
 ## Static pages, strict CSP — one deliberate exception as of 2026-08-12
