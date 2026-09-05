@@ -7,6 +7,16 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-09-05] update | BOLO table UI polish: compact rows, problem/suggestion column, clickable stat-row filters
+
+- by: MaryaLieberman via claude-code
+- Marya's first look at the live BOLO merge (above) surfaced three UI issues, fixed same-session:
+- **Row height much larger than the text needed**: root cause was `SOURCE_LABEL`'s original values ("Report an interference / suggest a product form") wrapping across 3 lines in the narrow "How it arrived" column, forcing every row tall regardless of actual content. Shortened to "Intake form"/"Feedback form" (Type column already disambiguates purchase request vs. interference report vs. product suggestion, so the long form makes the source label redundant)
+- **"Would be helpful if this view included the problem or suggestion"**: the field was already in the data (Details column) but buried last, off-screen without horizontal scrolling, and diluted among 3-4 secondary metadata lines (can-send-strip, marketed substance, etc.) all `<br>`-joined at equal visual weight. Split into a primary "problem/suggestion" line (`boloPrimaryText()`: `reason` for purchase requests, `why_wrong || suspected` for interference reports, `why_test || notes` for product suggestions) plus a smaller secondary line for supporting metadata, renamed the column "Problem / suggestion," and moved it right after Status/Type so it's visible without scrolling
+- **Summary stat-row as filter buttons**: the four top panels (Lots tracked/Complete/Incomplete/Be on the lookout) were static `<div>`s; turned into `<button>`s that switch view and, for Complete/Incomplete, also set the Lots-view filter dropdown — verified in a real local browser that clicking "Complete" jumps to the Lots view pre-filtered and clicking "Be on the lookout" jumps to the BOLO tab
+- Verified all three fixes against the same local fixtures used for the original merge (rendered via a temporary `python3 -m http.server`), confirmed zero console errors, then pushed to `main` (`903be38`) and triggered `weekly-update` (run 33994769314) for a full live rebuild — confirmed live via direct `curl` of `padproject.info/test_strip_dashboard/progress.html`
+- Updated this page (see above, same "Unified BOLO merge" section left as the design record; this entry documents the follow-up polish rather than duplicating it into a new section)
+
 ## [2026-09-04] ingest | Unified BOLO merge: "report an interference / suggest a product" form feeds the progress tracker's BOLO list
 
 - by: MaryaLieberman via claude-code
