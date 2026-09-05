@@ -19,7 +19,7 @@ The network-free Python that turns a downloaded `.xlsx` and a folder of raw phot
 - **`build_fts.py`** — fentanyl target. Columns, substance list, and result classification are FTS-specific.
 - **`build_xts.py`** — xylazine target. The more general of the two; the recommended starting point for a new target. See [Target Extension Recipe](Target-Extension-Recipe).
 - **`build_xts_from_csv.py`** — CSV fallback. Reuses `build_xts.py`'s `parse_records` / `build_dashboard_data` / `build_photos_by_lot` unchanged; it only converts a CSV text timestamp back to an Excel serial so the shared parser needs no changes. Used when a sheet is small enough that the `.xlsx` export returns inline rather than saving to a file.
-- **`build_hub.py`** — reads each finished dashboard's embedded `const DATA = {...}` blob, extracts `overall`, and fills the hub template's stat placeholders (`__FTS_LOTS__`, `__FTS_SUBS__`, `__FTS_RATE__`, `__XTS_LOTS__`, `__XTS_SUBS__`, `__XTS_DI_RATE__`, `__XTS_TAP_RATE__`). Hub numbers are therefore always exactly what the dashboards say. It hard-fails if any placeholder is missing from the template.
+- **`build_hub.py`** — reads each finished dashboard's (FTS/XTS/progress tracker's) embedded `const DATA = {...}` blob, extracts `overall`, and fills the hub template's stat placeholders (`__FTS_LOTS__`, `__FTS_SUBS__`, `__FTS_RATE__`, `__XTS_LOTS__`, `__XTS_SUBS__`, `__XTS_DI_RATE__`, `__XTS_TAP_RATE__`, `__PROGRESS_LOTS__`, `__PROGRESS_COMPLETE__`, `__PROGRESS_BOLO__`, `__HUB_VERSION_NOTE__`). Hub numbers are therefore always exactly what the dashboards say. It hard-fails if any placeholder is missing from the template. Since 2026-09-05 it also writes `methodology.html` from `templates/methodology_template.html` — a second, purely static output (no dashboard data of its own, just the shared `__HUB_VERSION_NOTE__` footer) — see "Hub content structure" below.
 
 ## Two invariants worth protecting
 
@@ -44,14 +44,16 @@ Fixing the display surfaced real mistyped expiration values underneath (a lot wi
 ```
 python3 build_fts.py <responses.xlsx> <photos_dir> <output.html>
 python3 build_xts.py <responses.xlsx> <photos_dir> <output.html>
-python3 build_hub.py <fts.html> <xts.html> templates/hub_template.html <index.html>
+python3 build_hub.py <fts.html> <xts.html> <progress.html> templates/hub_template.html <index.html> templates/methodology_template.html <methodology.html>
 ```
 
 Each build script prints the record and lot count it parsed. Sanity ranges (from `prompt_fts.md` and the code): FTS around 30-40 lots and 90-110 submissions. A wildly different count (0, or 3) means something upstream broke silently; stop rather than publish. A build that processes photos but ends with zero successful photos raises `RuntimeError` rather than publishing an empty gallery, to distinguish "no working image tool" from "one corrupt file."
 
 ## Hub content structure
 
-`templates/hub_template.html` is hand-edited copy plus `build_hub.py`'s stat placeholders; unlike the dashboards, its layout is an editorial choice, not something derived from the data. As of 2026-08-11, the target cards ("Choose a target") sit directly under the intro paragraph, above the "Why we test" / "What we test" / "A note on terms" copy, so a visitor reaches the FTS/XTS links without scrolling. An earlier "Anatomy of a test strip" figure + heading was removed from the hub for the same reason (it pushed the cards down); Marya's intent is a possible separate deep-dive page for that kind of explainer content later, not necessarily back on the hub.
+`templates/hub_template.html` is hand-edited copy plus `build_hub.py`'s stat placeholders; unlike the dashboards, its layout is an editorial choice, not something derived from the data. As of 2026-08-11, the target cards ("Choose a target") sit directly under the intro paragraph, so a visitor reaches the FTS/XTS links without scrolling. An earlier "Anatomy of a test strip" figure + heading was removed from the hub for the same reason (it pushed the cards down).
+
+**The "separate deep-dive page" foreshadowed above happened 2026-09-05.** Test viewers called the hub a "wall of text" — the "Why we test" / "What we test" / "A note on terms" / "Limitations" sections (four dense paragraph blocks) sat right between the target cards and the footer's action sections. Moved verbatim to a new `templates/methodology_template.html` → `methodology.html`, linked from the hub via a single "Methodology & limitations" teaser card in the same spot the full sections used to occupy. The methodology page reuses the hub's CSS custom properties and dark-mode block for visual consistency but is otherwise a standalone document (own `<title>`, its own back-link to `./`). Confirmed the split boundary with Marya before implementing (one `AskUserQuestion`: methodology+limitations only, vs. also moving strip-mailing logistics off the landing page — she chose the narrower, recommended split). She's said graphics for the landing page are a separate, later ask — not part of this split.
 
 ## Every template needs a real HTML document skeleton
 
