@@ -4,7 +4,7 @@ up: "[[Architecture-Overview]]"
 extends: "[[Build-Pipeline]]"
 related: ["[[Data-Sources]]", "[[Automation]]", "[[Target-Extension-Recipe]]", "[[Security-Constraints]]"]
 decided_at: 2026-08-23
-tags: [progress-tracker, lot-intake, bolo, new-feature, bolo-merge, lab-status, latency-tracking]
+tags: [progress-tracker, lot-intake, bolo, new-feature, bolo-merge, lab-status, latency-tracking, data-quality]
 ---
 
 # Lot Checking Progress Tracker
@@ -113,10 +113,30 @@ Four requested Lots-view improvements, two rounds the same day (the second a set
 
 **Column widths**: narrowed Brand/Lot/Status in the Lots table on request, leaving more room for the rest.
 
+## A well-intentioned manual edit can defeat column-occupancy branch detection (2026-09-08)
+
+An external automation (a monthly new-brand-discovery scan run from a sibling project, "FTS Product Tracker," attributed on submission as "Marya's Claude" / "Automated test strip tracker") submitted three real product-suggestion entries to the feedback form for Safety Strips, ToxiShield, and Instanosis — correctly using the "a product or lot you'd like tested" branch and populating only `sugg_brand`/`sugg_lot`/`sugg_substance`/`why_test`/`can_send_bulk`/`notes` (`COL_FEEDBACK` cols 12–17). Verified directly against the response sheet: all three landed with the right values in the right columns.
+
+Marya then manually added the brand name into "Give the brand name and manufacturer if known" (`COL_FEEDBACK['brand']`, col 6) on all three rows, wanting it visible at a glance when skimming the raw sheet. That column belongs to the *interference-report* branch's column group (cols 5–11), not the product-suggestion group. `parse_feedback_rows()`'s branch check runs the interference-report condition first:
+
+```python
+if strip_type or brand or lot or suspected or why_wrong:      # cols 5-11
+    kind = 'interference_report'
+elif sugg_brand or sugg_lot or sugg_substance or why_test:    # cols 12-17
+    kind = 'product_suggestion'
+```
+
+`brand` alone satisfies the first branch, so all three rows would classify as `interference_report` — with `strip_type`/`suspected`/`why_wrong` all empty — and every field from the actual product-suggestion submission (substance, why-it-needs-testing, source links) would be silently dropped on the next build. This is exactly the "column-group occupancy, not option text" design's blind spot: it assumes a submitter only ever populates the columns for the branch they actually selected, and has no defense against a later edit — human or automated — that adds a field from the *other* group. Caught by rereading `parse_feedback_rows()` after the edit, not by rebuilding and noticing broken output; no rebuild has been run on this data yet, so nothing broken reached the published site.
+
+**Fix requested, not yet confirmed applied**: asked Marya to clear the col-6 cell on the three affected rows, which restores correct `product_suggestion` classification via the already-populated `sugg_brand` (col 12, "Who makes the product--brand name, manufacturer?"). The rebuild is deliberately deferred until that's confirmed, rather than rebuilding on top of known-bad classification.
+
+**Standing guidance for future automated BOLO submissions from the sibling FTS Product Tracker project**: only fill the product-suggestion branch's own fields (cols 12–17); never touch cols 5–11, even to "helpfully" duplicate the brand name for at-a-glance sheet skimming.
+
 ## Revisit triggers
 - If a strip type gets multiple targets in practice (benzo/nitazene panels), confirm with Marya whether "&ge;25 strips" applies per model molecule or pooled across all of them before adding that strip type's `completion_rules` entry &mdash; the current XTS-shaped `targets` list assumes per-target, unconfirmed for an actual multi-target case.
 - If `progress.html` is ever wanted gated instead of public, the sibling `drug_trash_dashboard` project's `Publishing-Model` wiki page already has a researched menu of real options (Cloudflare Access, a separate password-protected host) &mdash; Marya confirmed public (like `fts.html`/`xts.html`) is fine for now.
 - The expiration-disagreement flag (`expiration_all` with >1 entry) surfaces a data-quality issue but doesn't fix it — same as the existing tracked "mistyped expiration dates" issue in [Data Sources](Data-Sources#known-data-quality-issue-mistyped-expiration-dates-open-tracked), a human still needs to correct the source sheet.
+- `parse_feedback_rows()`'s column-occupancy branch detection has no defense against a submitter populating both column-groups (see the 2026-09-08 entry above). If this recurs after the standing guidance is given, consider cross-checking `kind` against the "What are you reporting?" radio answer (col 4, currently parsed but only used for a debug print) rather than relying on occupancy alone — trading back some of the text-mismatch fragility that occupancy-based detection was originally chosen to avoid, so only worth it if the occupancy approach keeps getting defeated in practice.
 
 ## See also
 
