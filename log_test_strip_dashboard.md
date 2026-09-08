@@ -7,6 +7,14 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-09-08] update | Documented a branch-detection gotcha found via a real external BOLO submission
+
+- by: MaryaLieberman via claude-code
+- A sibling project's automation ("FTS Product Tracker") submitted three real product-suggestion entries to the feedback form (Safety Strips, ToxiShield, Instanosis), correctly populating only the product-suggestion column group. Marya then manually added the brand name into "Give the brand name and manufacturer if known" (col 6) on those rows for at-a-glance readability — which belongs to the *interference-report* column group and is checked first in `parse_feedback_rows()`, so it would have flipped all three rows to `kind='interference_report'` and silently dropped their actual product-suggestion fields on the next rebuild
+- Caught by rereading `parse_feedback_rows()`'s branch logic against the live edit, before any rebuild — nothing broken has reached the published site
+- Documented the mechanism, the fix (clear col 6 on the three rows), and standing guidance for future automated BOLO submissions (only touch cols 12-17) in [Lot-Checking-Progress-Tracker](Lot-Checking-Progress-Tracker#a-well-intentioned-manual-edit-can-defeat-column-occupancy-branch-detection-2026-09-08); added a revisit trigger noting the branch-detection design has no defense against both column-groups being populated
+- No rebuild run yet — deferred until the three rows are confirmed fixed
+
 ## [2026-09-08] fix + ingest | Progress tracker follow-up: slide-out drawer, per-substance sort, real expiration data
 
 - by: MaryaLieberman via claude-code
