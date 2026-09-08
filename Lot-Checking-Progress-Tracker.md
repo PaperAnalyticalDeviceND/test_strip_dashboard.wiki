@@ -103,7 +103,7 @@ Marya asked for the separate, previously-unwired "report an interference, or sug
 
 ## Revisit triggers
 - If a strip type gets multiple targets in practice (benzo/nitazene panels), confirm with Marya whether "&ge;25 strips" applies per model molecule or pooled across all of them before adding that strip type's `completion_rules` entry &mdash; the current XTS-shaped `targets` list assumes per-target, unconfirmed for an actual multi-target case.
-- No deep link yet from a progress-tracker card into the matching lot's drawer on `fts.html`/`xts.html` (neither template has URL-addressable drawer state today). Plain links to the dashboard page only.
+- ~~No deep link yet from a progress-tracker card into the matching lot's drawer~~ — done 2026-09-08, via a `#lot=<key>` URL hash both `fts.html`/`xts.html` check on load.
 - If `progress.html` is ever wanted gated instead of public, the sibling `drug_trash_dashboard` project's `Publishing-Model` wiki page already has a researched menu of real options (Cloudflare Access, a separate password-protected host) &mdash; Marya confirmed public (like `fts.html`/`xts.html`) is fine for now.
 
 ## See also

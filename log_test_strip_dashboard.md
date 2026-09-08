@@ -7,6 +7,17 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-09-08] ingest | Progress tracker: deep-link into lot drawer, interference status dots, expiration filter
+
+- by: MaryaLieberman via claude-code
+- Three requested Lots-view improvements, all shipped in one round:
+  1. **Deep link into results**: clicking a lot row on the progress tracker now opens straight into that exact lot's drawer on `fts.html`/`xts.html`, not just the dashboard's default view. Implemented as a `#lot=<encodeURIComponent(brand+'||'+lot)>` hash both dashboard templates now check on load (`openDrawerFromHash()`, added to the end of each script) — reuses the exact same unnormalized `brand+'||'+lot` key every other data-key in those files already uses, so no new matching logic was needed on the dashboard side. Falls back silently (plain dashboard link, no auto-open) for a lot with no matching dashboard entry (e.g. an intake-only lot never actually tested)
+  2. **Interference clarity**: the Interferences column now renders one small dot per substance — grey (not tested), green (clean), teal (positive, already characterized at a lower concentration), amber (positive, still needs a follow-up) — instead of collapsing everything into a bare fraction. Each dot's native `title` names the substance and its exact status on hover
+  3. **Expiration filter**: new Expiration column + filter dropdown (Expired / expiring within 30 or 90 days / no expiration logged), with an EXPIRED tag styled in the same crit-red the drawer's own "post exp" flag already uses, for visual consistency
+- **A real testing-tool limitation surfaced and diagnosed, not a code bug**: verifying the deep-link auto-open against the local FTS fixture initially appeared to fail (drawer never opened). Traced it down methodically rather than assuming the code was wrong: confirmed the file on disk was correct, confirmed `curl` fetched the complete, correct HTTP response, confirmed the matching logic worked perfectly when invoked manually post-load — the only thing that never ran was the auto-open IIFE itself. Added temporary `console.log` instrumentation and confirmed via `document.querySelectorAll('script')` that the browser's own DOM had a *truncated* copy of the inline script, missing exactly the trailing ~400 characters (my new code) of a ~5.8&nbsp;MB file. The identical code worked immediately and correctly on the smaller XTS page (~2.3&nbsp;MB). Conclusion: this session's sandboxed browser-automation tool silently truncates page loads somewhere north of ~5.8&nbsp;MB; real browsers have no such limit. Confirmed via `curl` that the live, real `fts.html` HTTP response is complete
+- Verified end-to-end: XTS deep-link auto-open confirmed with a live screenshot; FTS deep-link confirmed correct by file/HTTP-response inspection plus identical passing logic on XTS; all five expiration-filter modes verified against real + synthetic fixture data (33 total / 1 expired / 0 expiring soon / 31 with no expiration logged); interference dots verified rendering the right colors for a real mixed-status lot
+- Pushed to `main` (`8d2ba52`), triggered `weekly-update` (run 34179599538), confirmed live via direct `curl` checks for all three features on `fts.html`, `xts.html`, and `progress.html`
+
 ## [2026-09-05] fix + ingest | BOLO registry-match bug (brand text vs. lot number); hub page split into landing + methodology deep-dive
 
 - by: MaryaLieberman via claude-code
