@@ -39,6 +39,29 @@ Dashboards are self-contained HTML with no render-time network calls. This was o
 
 The Google service-account key is a real credential. In `.github/workflows/weekly-update.yml` it exists only as the `GDRIVE_SA_JSON` secret, is written to `.secrets/gdrive_sa.json` with `chmod 600`, and is wiped with an `if: always()` step before publish so it never reaches `gh-pages`. It is never committed. See [Data Sources](Data-Sources) and [Automation](Automation).
 
+## Strip metadata from every photo before it goes on a page (2026-09-25)
+
+Phone photos carry hidden metadata: GPS coordinates, device make and model, capture timestamp, sometimes an embedded thumbnail, and possibly XMP/IPTC fields. Anything embedded in a public page, a published mockup, or a wiki image ships those bytes too. **Strip the metadata from every photo that goes on the web, and check the result rather than assuming.**
+
+**What we found.** While embedding a photo in a design mockup on 2026-09-25, the photo turned out to carry GPS data, which prompted an audit of the live dashboards. Decoding the base64 gallery photos in the published pages showed:
+
+| Page | Gallery photos | With an EXIF block | With a GPS tag |
+|---|---|---|---|
+| `fts.html` | 135 | 129 | 42 |
+| `xts.html` | 56 | 55 | 4 |
+
+**Cause.** `common.process_photo()` resizes and re-encodes each photo, but re-encoding does not remove metadata by itself. The ImageMagick command (the one CI uses, since `sips` is macOS-only) has no `-strip`, and the `sips` path keeps metadata as well. Only the Pillow fallback drops it, because it re-saves without passing `exif=`.
+
+**Status as of 2026-09-25: not yet fixed in the pipeline.** The live pages keep the metadata until `process_photo()` strips it and the dashboards are rebuilt. Update this section when that changes. Note also that every rebuild is a commit on `gh-pages`, so earlier builds stay in that branch's git history after a fix; whether history needs rewriting is a separate decision.
+
+**The rule, for any photo:**
+
+- **Strip.** Any of these works: `magick in.jpg -strip out.jpg`; `exiftool -all= in.jpg`; or re-save with Pillow (`Image.open(p).convert("RGB").save(out, "JPEG", quality=88)`), which drops EXIF because it is not passed through.
+- **Verify.** The output should have no `Exif\x00\x00` block near the start of the file, and Pillow's `Image.open(f).getexif()` should be empty (GPS is tag `34853`). Do this on the final bytes that ship, not on the source file.
+- **Look at the pixels too.** Stripping metadata does nothing about what is visible: address labels, faces, screens, reflections, or handwriting in the frame.
+
+See also [Data Sources](Data-Sources#photo-handling-notes) and [Build Pipeline](Build-Pipeline).
+
 ## See also
 
 - [Build Pipeline](Build-Pipeline) — where `esc()` and `embed_json_in_script()` are applied

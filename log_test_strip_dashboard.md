@@ -7,6 +7,12 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-09-25] update | Photos on the web must have GPS and other metadata stripped; live dashboards currently do not
+
+- by: MaryaLieberman via claude-code
+- While embedding a phone photo (with GPS EXIF) into a design mockup, checked what the live dashboards embed: 42 of 135 FTS gallery photos and 4 of 56 XTS gallery photos carry GPS coordinates, and nearly all carry an EXIF block. Cause is `common.process_photo()`, whose ImageMagick path (used by CI) has no `-strip`. Not yet fixed; recorded as an open item pending Marya's OK to change the production pipeline
+- Filed the rule, the audit numbers, and a strip-and-verify recipe in [Security-Constraints](Security-Constraints#strip-metadata-from-every-photo-before-it-goes-on-a-page-2026-09-25), with a pointer from [Data-Sources](Data-Sources). Marya asked that the same guidance be shared with the drug_trash_dashboard and lead_innovations_dashboard wikis, which was done in the same session
+
 ## [2026-09-08] update | Documented a branch-detection gotcha found via a real external BOLO submission
 
 - by: MaryaLieberman via claude-code
