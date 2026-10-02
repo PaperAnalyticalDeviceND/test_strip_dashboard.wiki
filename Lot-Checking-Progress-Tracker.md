@@ -138,6 +138,15 @@ elif sugg_brand or sugg_lot or sugg_substance or why_test:    # cols 12-17
 - The expiration-disagreement flag (`expiration_all` with >1 entry) surfaces a data-quality issue but doesn't fix it — same as the existing tracked "mistyped expiration dates" issue in [Data Sources](Data-Sources#known-data-quality-issue-mistyped-expiration-dates-open-tracked), a human still needs to correct the source sheet.
 - `parse_feedback_rows()`'s column-occupancy branch detection has no defense against a submitter populating both column-groups (see the 2026-09-08 entry above). If this recurs after the standing guidance is given, consider cross-checking `kind` against the "What are you reporting?" radio answer (col 4, currently parsed but only used for a debug print) rather than relying on occupancy alone — trading back some of the text-mismatch fragility that occupancy-based detection was originally chosen to avoid, so only worth it if the occupancy approach keeps getting defeated in practice.
 
+## Intake parsing: free-text dates and "unclear input" (2026-10-02)
+
+Found when 22 new lots were logged on 2026-10-02 and **every expiration date came through empty**: the intake form's expiration question is free text ("07/2028", "04 2027", "2026-12", "10/21/2028"), but `build_progress.py` only understood date serial numbers and silently dropped anything else.
+
+- **`parse_expiration_text()`** now reads `M/D/YYYY`, `YYYY-MM-DD`, `YYYY-MM`, `MM/YYYY`, `MM YYYY` and month names ("Jul 2028"). Many strips print only a month and year, so **a month-only date is taken as the last day of that month** and shown as `2028-07 (month only)`; the EXPIRED tag then only appears once that month has ended. A tester's exact date in the same month refines a month-only intake entry and is not reported as a disagreement.
+- **Rule (Marya): anything that cannot be read is recorded as "unclear input", never ignored.** A single unreadable field (expiration, date received, quantity) keeps what was typed and shows `unclear input: "..."` in its cell. A whole entry that cannot be placed (unreadable timestamp, unrecognised submission type, missing brand / lot / strip type, a purchase request with no product) is listed in a banner at the top of the tracker, with what was typed. A later readable entry for the same lot clears the flag. Typed text is HTML-escaped when shown. `parse_intake_rows()` now returns `(intake, bolo, unclear_rows)`.
+- **Build fixes found the same day.** Two weekly-update runs failed with `TimeoutError: The read operation timed out` while exporting the ~5 MB FTS sheet (nothing was published). `fetch_drive.py` now retries the sheet export up to 4 times with a growing pause and gives each Drive request a 300 s timeout.
+- **Still open.** Strip types without a build script (BTS, MTS, NTS, and "Other (carfentanil)") appear as 14 "not yet supported" lots with received date and quantity but no completion checklist. "Other (carfentanil)" currently becomes its own tab labelled in capitals.
+
 ## See also
 
 - [Build Pipeline](Build-Pipeline) &mdash; the `common.py`/`build_fts.py`/`build_xts.py` invariants this extends

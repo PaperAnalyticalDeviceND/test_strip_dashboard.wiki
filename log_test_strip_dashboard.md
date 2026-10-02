@@ -7,6 +7,14 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-10-02] update | Tracker: 22 new intake lots, free-text expirations, "unclear input"; build retries
+
+- by: MaryaLieberman via claude-code
+- Refreshed the dashboards and tracker after Marya logged 22 new lots on the intake form (BTS, MTS, NTS, XTS, FTS and carfentanil strips, plus an automated BOLO suggestion). All appear on the live tracker (74 lots: 7 complete, 53 incomplete, 14 not yet supported; 6 on the lookout)
+- Found and fixed: intake expirations were all dropped because the form field is free text and the parser only read date serials; month-and-year-only dates (common on strips) are now handled as end of month. Per Marya, anything unreadable on intake is now shown as "unclear input" instead of being ignored. Details in [Lot-Checking-Progress-Tracker](Lot-Checking-Progress-Tracker#intake-parsing-free-text-dates-and-unclear-input-2026-10-02)
+- Two weekly-update runs failed on a Google Drive read timeout (no publish happened); `fetch_drive.py` now retries. A first look at the "zeros" in the stat row turned out to be a hard-coded placeholder in a local test page; the live page and a recount of the lot list agree
+- Held for Marya's decision after she talks to her students: how FTS and the interference matrix should treat faint test lines
+
 ## [2026-10-02] update | XTS three-part bars and hub card shipped live
 
 - by: MaryaLieberman via claude-code
