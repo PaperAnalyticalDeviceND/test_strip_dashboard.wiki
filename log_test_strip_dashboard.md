@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-10-02] update | XTS three-part bars and hub card shipped live
+
+- by: MaryaLieberman via claude-code
+- Merged `xts-inconclusive` to `main` and rebuilt (run 37066271292, success). Live XTS now shows detected / inconclusive / missed bars in the softened blue / lavender / slate palette, with the faint-line example photo on hover over "inconclusive". Verified on the live pages: pooled split at 1000 ng/mL is 184 / 176 / 5 of 365 reads, 0 of 56 gallery photos carry GPS, no template placeholders left
+- Hub card for xylazine now reads "73% clearly detect xylazine in DI water", "70% ... in tap water", "35% give a faint, inconclusive line", replacing the old combined rate (which counted faint lines as detections and would have contradicted the XTS page). FTS is unchanged, so its card still counts a faint line as a miss; the two cards now describe faint lines differently until FTS collects intensities. XTS footer updated to match. The storyboards remain on `storyboard-draft`, not live
+- Interference matrix scoring is unchanged (a faint line still counts as a hit); noted as open in [Result-Reading-Logic](Result-Reading-Logic)
+
 ## [2026-10-02] update | Photo GPS fix shipped; XTS three-part "inconclusive" bars built (branch, not live); tracker sorts
 
 - by: MaryaLieberman via claude-code
