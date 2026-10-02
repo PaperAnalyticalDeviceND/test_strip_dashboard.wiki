@@ -52,7 +52,7 @@ Phone photos carry hidden metadata: GPS coordinates, device make and model, capt
 
 **Cause.** `common.process_photo()` resizes and re-encodes each photo, but re-encoding does not remove metadata by itself. The ImageMagick command (the one CI uses, since `sips` is macOS-only) has no `-strip`, and the `sips` path keeps metadata as well. Only the Pillow fallback drops it, because it re-saves without passing `exif=`.
 
-**Status as of 2026-09-25: not yet fixed in the pipeline.** The live pages keep the metadata until `process_photo()` strips it and the dashboards are rebuilt. Update this section when that changes. Note also that every rebuild is a commit on `gh-pages`, so earlier builds stay in that branch's git history after a fix; whether history needs rewriting is a separate decision.
+**Status as of 2026-10-02: fixed and live.** `common.process_photo()` now strips every photo on all three code paths (ImageMagick `-strip`, plus a lossless JPEG segment stripper, `strip_jpeg_metadata()`, applied after the `sips`, ImageMagick and Pillow paths; it keeps only the orientation tag so photos stay upright). Tested on a synthetic photo with GPS (GPS removed, pixels byte-identical) and on the real photos (only orientation left). After the 2026-10-02 rebuild the live pages hold **0 of 191** photos with a GPS tag or EXIF block (previously 42 of 135 FTS and 4 of 56 XTS). **Still open:** every earlier rebuild is a commit on `gh-pages`, so the old GPS-bearing builds remain in that branch's git history and can be fetched by anyone; whether to rewrite that history is a separate decision for Marya.
 
 **The rule, for any photo:**
 

@@ -7,6 +7,14 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-10-02] update | Photo GPS fix shipped; XTS three-part "inconclusive" bars built (branch, not live); tracker sorts
+
+- by: MaryaLieberman via claude-code
+- Shipped and rebuilt: `common.process_photo()` now strips photo metadata (tested, then verified live: 0 of 191 published photos with GPS/EXIF, down from 46). The old GPS-bearing builds remain in `gh-pages` git history; rewriting that history is a separate, open decision. See [Security-Constraints](Security-Constraints#strip-metadata-from-every-photo-before-it-goes-on-a-page-2026-09-25)
+- Progress tracker: the "most recently submitted" sort now puts lots with no test results first (they need a lot checker), and the Received column sorts. Verified against the live data: the newly logged Dosetest FYL12024 lot appears at the top
+- Marya asked for faint test lines to count as a third result, "inconclusive," instead of a fail on FTS and a pass on XTS. Built the XTS side as a three-part bar in the high-contrast colour-blind-safe trio on branch `xts-inconclusive`, held back from the live site for her review because it changes the headline numbers (about 51% clearly detected at 1000 ng/mL, where the old figure was 98.6%). Recorded the design, the open interference-matrix question, and what FTS intake and `build_fts.py` need before intensities are collected (unrecognised cell values are silently counted as fails) in [Result-Reading-Logic](Result-Reading-Logic#faint-test-lines-a-third-inconclusive-result-decided-2026-10-02)
+- Also in this session: the plain-language "storyboard" is built for FTS and XTS on branch `storyboard-draft`, held back while Marya consults her students on how to present faint lines
+
 ## [2026-09-25] update | Photos on the web must have GPS and other metadata stripped; live dashboards currently do not
 
 - by: MaryaLieberman via claude-code

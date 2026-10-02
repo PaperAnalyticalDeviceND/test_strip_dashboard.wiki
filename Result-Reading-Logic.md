@@ -23,6 +23,23 @@ Xylazine strips instead score line visibility on a 1-10 intensity scale, sometim
 
 `reads_positive` is therefore true when `min_intensity <= 3` or a positive word is present. This flows into three true-positive panels (2500 ng/mL DI water, 2500 ng/mL hard tap water, 1000 ng/mL DI water) and a water-blank specificity count.
 
+## Faint test lines: a third, "inconclusive" result (decided 2026-10-02)
+
+**The problem.** The two dashboards treated the same physical thing, a very faint test line, in opposite ways: FTS scored it as a **fail** (the strip rule is that any visible line is Negative) and XTS scored an intensity of 1-3 as a **pass** (a faint line is too easy to miss, so it counted as detected). Marya was not comfortable with the mismatch, and a faint line is genuinely ambiguous: neither a clean detection nor a clear miss.
+
+**Decision.** Score a faint line (intensity 1-3, or reported as "faint") as a third category, **inconclusive**, and draw each result as a three-part bar: detected / inconclusive / missed.
+
+- **XTS, done on branch `xts-inconclusive` (not yet live).** Detected = flat "Positive" (no test line); inconclusive = intensity 1-3; missed = intensity 4+. Colours: the high-contrast trio, sky blue `#0074D9` (detected), dark purple `#5C2D91` (inconclusive, also **hatched**), charcoal `#333333` (missed), with lighter variants in dark mode; the counts are always spelled out in text, so no segment relies on colour alone. Applied to the hero tiles, lot cards, drawers, submission log, "sort by detected" options and lot summaries. The old `*_pos`/`*_rate` fields are unchanged, so the hub and progress tracker still use the old combined number until that is decided. Marya chose this palette "for now" and wants to be asked again when dashboards for other drugs are built.
+- **Consequence to expect.** On the data at the time, pooled XTS detection moved from "98.6% detected at 1000 ng/mL" to about **51% clearly detected, 45% inconclusive, 4% missed**. The honest picture is less flattering than the old headline, which is the point.
+- **Interference results are not changed yet.** In the interference matrix a faint line (1-3) still counts as a hit. Whether those should also become inconclusive is open.
+
+**FTS: what intake would need (not built yet).** FTS cells hold only `Positive` / `Negative` / `Did not run this` / `Not sure`; there is no intensity field, and "faint" appears only in testers' free-text notes, so the existing submissions **cannot be re-scored** (only 1 of 448 fentanyl reads was marked "Not sure"). When intensities start being collected:
+
+1. **`build_fts.py` must be updated first, or before the first new-format row arrives.** Today any cell value it does not recognise is counted as a read that was *not* positive: a fentanyl read of "2" or "Faint" would silently count as a **fail**, and in the water panel an unrecognised value counts as a run that is neither a true negative nor a false positive, quietly lowering specificity. No error is raised.
+2. **Keep the existing cell values unchanged** and add the intensity in a way the parser can tell apart: either follow XTS's convention (a number 1-10 in the same cell, `Positive` for no line) or add new columns. If new columns are added, Google Forms normally appends them at the right-hand end of the response sheet, but verify against the live header row and update the hard-coded `COL` positions; do not infer them.
+3. **Old rows will have no intensity.** A legacy `Negative` means "some line was visible", with the intensity unknown, so it cannot be split into inconclusive vs missed. Show these as their own "negative, intensity not recorded" state rather than counting them as clear misses, and report what share of reads have an intensity.
+4. **Decide the scale** (the XTS 1-10 scorecard, or a short "faint / clear" choice) before changing the form, so testers use one definition; the two dashboards should share it.
+
 ## Why this matters for new targets
 
 Detection thresholds are not comparable across targets (200 ng/mL for fentanyl vs 2500/1000 ng/mL for xylazine are set by each product's own clinical/forensic relevance). A class-of-analogs target (benzodiazepines, nitazenes) will need several model molecules as a panel rather than one headline rate. So a new target starts by copying this classification logic and adjusting it, not by reusing it unchanged. See [Target Extension Recipe](Target-Extension-Recipe).
