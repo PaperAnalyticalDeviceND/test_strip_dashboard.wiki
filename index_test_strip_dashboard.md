@@ -27,7 +27,7 @@ Catalog of all wiki pages, organized by category.
 - [Security Constraints](Security-Constraints) — XSS/escaping rules, CSP, secret handling
 
 ## Extending
-- [Target Extension Recipe](Target-Extension-Recipe) — Adding medetomidine / benzodiazepines / nitazenes
+- [Target Extension Recipe](Target-Extension-Recipe) — Adding medetomidine / benzodiazepines / nitazenes; open design questions (bar colours, faint-line scoring) for the next target
 
 ## Features
 - [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) — Per-strip-type completion checklist page, fed by a new lot-intake Google Form; also carries the "be on the lookout" list
