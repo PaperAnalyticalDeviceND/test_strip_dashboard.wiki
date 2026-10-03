@@ -7,13 +7,19 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-10-03] fix | XTS lot-detail drawer fitted to phone width (v1.5)
+
+- by: MaryaLieberman via claude-code
+- A phone-width check of the live pages (375px) found the XTS lot drawer ran off the right edge (long "false-positive-risk at ≥ …" interferent lines and a six-column submissions table); the FTS drawer fixes had not been applied to XTS. XTS drawer now has tighter padding, stacked interferent rows and a horizontally scrollable submissions table. Checked on a local page built from live data: all 20 XTS drawers and all 32 FTS drawers fit, no page-level sideways scroll.
+- Shipped as v1.5 (rebuild run 37083955746, success; verified the published XTS page carries the fix). Live FTS passed the same check at v1.4. Lesson: any drawer/layout fix to one template needs the same pass on the other; see [Target-Extension-Recipe](Target-Extension-Recipe) for what a new target inherits.
+
 ## [2026-10-03] update | Plain-language overview shipped; lot summaries shortened; FTS bar-colour legend
 
 - by: MaryaLieberman via claude-code
 - Shipped as dashboard v1.3 (rebuild run 37081834953, success; verified live): an "at a glance" verdict band with chips above the stat tiles on FTS and XTS (computed from each page's own data), and a "What we've found so far" guided story on the landing page, placed below the target cards so the click-through buttons stay at the top. Story figures are filled in by `build_hub.py`.
 - Lot-detail summaries: the 50-word cap was cutting the "Flagged by…" list mid-sentence (the expiration warning itself was never dropped). The interferent sentence now names at most two substances and defers to the list below the summary when long.
 - FTS card layout fix (label break after "True negative", subgrid alignment) and phone fixes (drawer, non-sticky toolbar); XTS water note reworded to advise DI water for hard tap water.
-- FTS bar colours are green / amber / red by fixed cutoffs (live FTS, 32 lots: true-positive bars 17 green, 2 amber, 10 red, 3 untested); a legend generated from those cutoffs was added above the lot cards (committed locally, goes live with the next code push) after the question "why green vs red" showed the page never explained them.
+- FTS bar colours are green / amber / red by fixed cutoffs (live FTS, 32 lots: true-positive bars 17 green, 2 amber, 10 red, 3 untested); a legend generated from those cutoffs was added above the lot cards (live in v1.4, run 37082779447) after the question "why green vs red" showed the page never explained them.
 - Marya noted FTS and XTS bar colours do not match; accepted for now and filed as an open question in [Target-Extension-Recipe](Target-Extension-Recipe).
 
 ## [2026-10-02] update | Tracker: 22 new intake lots, free-text expirations, "unclear input"; build retries
