@@ -297,3 +297,9 @@ Chronological record of wiki activity.
 - by: Chris Sweet
 - Created wiki structure with namespaced navigation files
 - Ready for first ingest
+
+
+## [2026-10-15] decision | Migrated to the llm-wiki plugin layout
+
+- by: Christopher Sweet via claude
+- The wiki moved from `wiki/test_strip_dashboard.wiki/` to `.llm-wiki/` with the LA3D-LLM-Agents/llm-wiki-utilities migration tool; the template's scaffolding, test harness, CI and hooks were removed from the host repository. The repository had no `CLAUDE.md`; the plugin's guidance replaces the template hooks.
