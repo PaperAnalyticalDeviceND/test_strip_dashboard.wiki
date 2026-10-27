@@ -7,6 +7,14 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-10-27] update | Full-size photos hosted as files (1200 px) with click-to-zoom (v1.6)
+
+- by: MaryaLieberman via claude-code
+- Why: photos were embedded at 480 px q45, too pixelated to read handwriting or faint lines, especially on sheets with up to 25 strips taped to one page. Embedding 1200 px would have made FTS about 21 MB, so photos are now hosted as separate files instead.
+- What changed: each photo is a 1200 px q70 JPEG at `photos/v1/<hash>.jpg` on gh-pages; pages embed only a 320 px thumbnail; the lightbox shows the thumbnail then swaps in the full file, click to zoom to real pixels, with an "Open full size" link. Later builds reuse hosted files (no re-download or re-upload). The workflow gained a `dry_run` input.
+- Measured on real data (dry run 40587605797, live run 40589556600, both success): 227 hosted files, 23.8 MB, about 103 KB each; `fts.html` 3.4 to 1.9 MB, `xts.html` 1.5 to 0.9 MB; all 143 FTS and 56 XTS gallery photos resolve; 0 GPS/EXIF in hosted files. 28 hosted files are unreferenced (likely duplicate photos), harmless and not pruned. Growth is about 10 MB/year.
+- Security-Constraints and Build-Pipeline updated. Resolution choice (1200 over 800/1600) was Marya's call after comparing crops.
+
 ## [2026-10-03] fix | XTS lot-detail drawer fitted to phone width (v1.5)
 
 - by: MaryaLieberman via claude-code

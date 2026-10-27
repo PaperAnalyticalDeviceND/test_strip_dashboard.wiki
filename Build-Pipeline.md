@@ -13,7 +13,8 @@ The network-free Python that turns a downloaded `.xlsx` and a folder of raw phot
 
 - **`common.py`** — shared, network-free utilities:
   - `parse_xlsx_sheet()` parses `.xlsx` with the stdlib only (no `openpyxl`/`pandas`). It reads shared strings and cells directly from the zip. It returns `(header_row, data_rows)`, assumes a single header row, and drops rows with an empty first cell.
-  - `process_photo()` resizes a photo to ~640px JPEG and returns base64. It tries macOS `sips`, then ImageMagick (`magick`/`convert`), then Pillow, in that order, so the same code runs on a Mac and on a Linux CI runner.
+  - `prepare_photo()` (v1.6) writes each photo once as a 1200 px q70 JPEG into `photos/v1/<sha256(driveId)[:24]>.jpg` (metadata stripped, via `.part.jpg` then rename) and returns the file name plus a 320 px q50 base64 thumbnail made from it. `build_photos_by_lot()` dedupes by hash of the processed file and aborts if every available original fails. Change size or quality by bumping the folder (`v1` to `v2`); old files are not pruned (orphans are harmless, about 3 MB at launch).
+  - `process_photo()` resizes a photo to a JPEG and returns base64 (the processing step `prepare_photo()` uses).  It tries macOS `sips`, then ImageMagick (`magick`/`convert`), then Pillow, in that order, so the same code runs on a Mac and on a Linux CI runner.
   - `embed_json_in_script()` and `inject_into_template()` embed the data/photo JSON into the template's `<script>` safely. See [Security Constraints](Security-Constraints).
   - `fix_numeric_id()` strips a trailing `.0` that Sheets adds when a lot number is stored as a number.
 - **`build_fts.py`** — fentanyl target. Columns, substance list, and result classification are FTS-specific.
@@ -42,9 +43,13 @@ Fixing the display surfaced real mistyped expiration values underneath (a lot wi
 ## Running a build standalone
 
 ```
-python3 build_fts.py <responses.xlsx> <photos_dir> <output.html>
-python3 build_xts.py <responses.xlsx> <photos_dir> <output.html>
+python3 build_fts.py <responses.xlsx> <photos_dir> <output.html> [hosted_dir]
+python3 build_xts.py <responses.xlsx> <photos_dir> <output.html> [hosted_dir]
 python3 build_hub.py <fts.html> <xts.html> <progress.html> templates/hub_template.html <index.html> templates/methodology_template.html <methodology.html>
+```
+
+`hosted_dir` defaults to `photos/v1` next to the output file. In CI the weekly workflow first fetches the published `gh-pages` photos into `_build/photos`, and `scripts/gha/fetch_drive.py --skip-hosted-dir _build/photos/v1` skips any Drive photo whose hosted file already exists, so only new photos are downloaded, processed and uploaded. Run the workflow with the `dry_run` input to build without publishing; it uploads the site as a `built-site` artifact (3-day retention) for review.
+
 ```
 
 Each build script prints the record and lot count it parsed. Sanity ranges (from `prompt_fts.md` and the code): FTS around 30-40 lots and 90-110 submissions. A wildly different count (0, or 3) means something upstream broke silently; stop rather than publish. A build that processes photos but ends with zero successful photos raises `RuntimeError` rather than publishing an empty gallery, to distinguish "no working image tool" from "one corrupt file."

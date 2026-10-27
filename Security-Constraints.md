@@ -26,7 +26,9 @@ A recent example of applying this correctly: the 2026-08-12 lot-summary feature 
 
 ## Static pages, strict CSP — one deliberate exception as of 2026-08-12
 
-Dashboards are self-contained HTML with no render-time network calls. This was originally shaped by the claude.ai Artifact CSP (which blocks external requests entirely), so all data and photos are baked in at build time. The property still holds on GitHub Pages and is worth preserving: no live API, no remote images, nothing to exfiltrate to.
+Dashboards are static HTML with all data baked in at build time and no live API. This was originally shaped by the claude.ai Artifact CSP (which blocks external requests entirely). On GitHub Pages it is still worth preserving: no live API, nothing to exfiltrate to, no third-party images.
+
+**Same-site photo files (v1.6, 2026-10-27).** Photos are no longer embedded in the page. Each is published as its own 1200 px JPEG under `photos/v1/` on the same site, and the page embeds only a small thumbnail (about 320 px) and loads the full file when a photo is opened. The requests go to our own origin only. The file names are `sha256(Drive file id)[:24]`, so they are not guessable from the lot or tester, though the files are public to anyone with the URL. Every hosted file goes through the same metadata strip as before (see below), and at 1200 px handwriting on the sheet photos (tester first names) is legible, which was not true at 480 px. Originals stay only in Drive.
 
 **One deliberate exception**: all three pages (hub, FTS, XTS) load a GoatCounter analytics script (`//gc.zgo.at/count.js`, reporting to `liebermandashboards.goatcounter.com`), added 2026-08-12 at Marya's request to track page views and which in-page view (Lots overview / Interference matrix / Submission log) gets used. This was a considered choice, not an oversight:
 
