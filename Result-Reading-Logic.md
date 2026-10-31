@@ -40,6 +40,18 @@ Xylazine strips instead score line visibility on a 1-10 intensity scale, sometim
 3. **Old rows will have no intensity.** A legacy `Negative` means "some line was visible", with the intensity unknown, so it cannot be split into inconclusive vs missed. Show these as their own "negative, intensity not recorded" state rather than counting them as clear misses, and report what share of reads have an intensity.
 4. **Decide the scale** (the XTS 1-10 scorecard, or a short "faint / clear" choice) before changing the form, so testers use one definition; the two dashboards should share it.
 
+## Lot summary rules (v1.7, 2026-10-31)
+
+The paragraph at the top of each lot drawer (FTS and XTS) follows fixed rules set by Marya, so a new target's summary should reuse them:
+
+1. **Verdict first:** "Better than most", "About average" or "Worse than average" among well-tested lots (the existing percentile score; lots under 25 strips say there is not enough testing to compare).
+2. **Water false positive:** never mention good true-negative results (nearly every strip is perfect), but a positive in plain water is called out as a "Serious flaw".
+3. **Target detection:** state the test concentration and matrix (FTS 200 ng/mL; XTS 2500 DI, 2500 hard tap, 1000 DI) and report faint test lines. "Faint test line" is a link (hover/tap popover) to the sample photo.
+4. **Interferents:** lead with false positives below 2 mg/mL, with their concentrations, then list those that only fail at 2 mg/mL; report faint lines here too.
+5. **Expiration last:** always stated (expires / expired / not recorded).
+
+Faint-line reports come from the data where it records them (XTS detection counts, `faint_hits` on XTS interferents) and from tester notes containing "faint", "feint" or "weak line". A note is counted under interferents if it names an interferent substance, otherwise under detection. FTS reuses the xylazine faint-line example photo for now.
+
 ## Why this matters for new targets
 
 Detection thresholds are not comparable across targets (200 ng/mL for fentanyl vs 2500/1000 ng/mL for xylazine are set by each product's own clinical/forensic relevance). A class-of-analogs target (benzodiazepines, nitazenes) will need several model molecules as a panel rather than one headline rate. So a new target starts by copying this classification logic and adjusting it, not by reusing it unchanged. See [Target Extension Recipe](Target-Extension-Recipe).

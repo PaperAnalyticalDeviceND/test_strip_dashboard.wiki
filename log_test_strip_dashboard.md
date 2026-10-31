@@ -7,6 +7,12 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-10-31] update | Lot summaries restructured with fixed rules (v1.7)
+
+- by: MaryaLieberman via claude-code
+- Why: Marya asked for general rules for mono-target lot summaries: verdict first, detection with concentration/matrix and faint test lines, interferents below 2 mg/mL, expiration last, no mention of good true negatives, and a water false positive called out as a serious flaw. Rules are recorded in [Result Reading Logic](Result-Reading-Logic#lot-summary-rules-v17-2026-10-31).
+- Shipped as v1.7 (dry run 41238984066, live run 41239531575, both success; verified live). "Faint test line" is now a popover link to the sample photo on both pages (FTS reuses the xylazine example). `build_xts.py` gained `faint_hits` on interferents and the matrix; no live XTS interferent has faint reads yet, so that wording was only tested on synthetic data.
+
 ## [2026-10-27] update | Full-size photos hosted as files (1200 px) with click-to-zoom (v1.6)
 
 - by: MaryaLieberman via claude-code
