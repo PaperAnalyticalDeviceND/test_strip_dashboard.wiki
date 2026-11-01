@@ -7,6 +7,12 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-01] ingest | Benzodiazepine source sheet located; plan and open questions recorded
+
+- by: MaryaLieberman via claude-code
+- The benzodiazepine data is a Google Sheet ("Benzodiazepine data + meta data", A1:J171), shared with the build's service account as Reader (confirmed in its permission list; no CI fetch run yet). It is a lab summary table (drug blocks x 6 lots x 4 concentrations, Positive / Negative xN plus intensity), not a form response log, and has no photo, expiration or tester columns.
+- Seven open questions for the students (meaning of "Negative xN", the asterisk, expiration/photo sources, final layout, first view, intensity convention, full-sheet read) are in [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan). Nothing built yet.
+
 ## [2026-10-31] update | Lot summaries restructured with fixed rules (v1.7)
 
 - by: MaryaLieberman via claude-code

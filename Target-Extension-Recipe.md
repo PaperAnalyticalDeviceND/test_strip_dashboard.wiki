@@ -35,6 +35,8 @@ Copy `build_xts.py` and `templates/xts_template.html`, not the FTS ones. `build_
 
 In `.github/workflows/weekly-update.yml`, add a fetch step (`fetch_drive.py` with the new sheet ID and photo column) and a build step for the target, both **before** the `Build hub` step (the hub reads all just-built dashboards and must run last). See [Automation](Automation).
 
+> Benzodiazepine (BTS) specifics and questions for the students: [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan).
+
 ## Open design questions for the next target (BTS / MTS)
 
 Decide these with Marya *before* building the third dashboard, not after; each is a place where FTS and XTS currently differ.
