@@ -45,6 +45,19 @@ A separate weekly workflow, `.github/workflows/goatcounter-snapshot.yml`, pulls 
 
 Requires the `GOATCOUNTER_API_TOKEN` repo secret. See [Security Constraints](Security-Constraints) for why the GoatCounter script itself is a deliberate, scoped exception to the no-external-scripts rule.
 
+## Data-entry review before a rebuild
+
+The sheets are free-text forms, and a one-character slip splits a lot or merges two (a lot is Brand + Lot number, and brand text is matched exactly after trimming). Before a rebuild, pull both sheets and scan for (done by script on 2026-11-03):
+
+- brand spelling or spacing variants (`TNScientific` / `TN Scientific`, `Topez` / `Topaz`, `Sentinel Survive` / `Survive Sentinel`) and brand names with trailing text (`TN Scientific  Fent/Xyl`);
+- lot numbers within 1-2 characters of each other, including across brands, and letter O vs digit 0 or I/L vs 1 (`FO406230053`, `HO313240024`);
+- one lot string under two brands, or a brand that does not fit its lot prefix;
+- expiration dates that differ within a lot, equal the test date, or precede it; blank expirations;
+- tester name variants across sheets (`Anita` vs `Anita Amate`), blank rows, free text in the lot field;
+- notes addressed to "Claude" (see [Result Reading Logic](Result-Reading-Logic)).
+
+Findings go to Marya for manual correction in the sheet; the build does not rewrite data. Still open after the 2026-11-03 fixes: XTS rows 43-47 vs 33-37 (lot XYL25050005 under TN Scientific and WiseBatch), near-duplicate lots (Safe Strips A221240501/A221240901, TN Scientific DOA25060336/7, Rapid Response DOAB2505...), letter-O lots, and many blank XTS expirations. Without a local service-account key the sheets can be read through the Google Drive connector (CSV export, the first tab only).
+
 ## See also
 
 - [Automation](Automation) — schedule, service account, and the superseded paths

@@ -52,6 +52,10 @@ The paragraph at the top of each lot drawer (FTS and XTS) follows fixed rules se
 
 Faint-line reports come from the data where it records them (XTS detection counts, `faint_hits` on XTS interferents) and from tester notes containing "faint", "feint" or "weak line". A note is counted under interferents if it names an interferent substance, otherwise under detection. FTS reuses the xylazine faint-line example photo for now.
 
+## Tester sentences addressed to Claude (v1.8, 2026-11-03)
+
+A tester can write a sentence for the lot summary itself in any notes field by starting it with "Claude, note this in the summary: ...". At build time `common.split_claude_notes()` splits each submission's notes fields (both FTS fields, XTS notes) into `claude_notes` (the sentences after the address, with the "Claude, ...:" prefix and any "(I attached ...)" aside removed) and `plain_notes` (everything else). The drawer shows the `claude_notes` as written, in a paragraph after the detection sentence (de-duplicated across the lot's submissions). The faint-line counts and "notable notes" read `plain_notes`, so the same words are not counted twice. If a lot has no tests of the primary target but has such a sentence (a carfentanil strip in FTS), the "no fentanyl detection tests recorded yet" line is dropped. The submission log still shows the raw note. Phrasing matters: "Claude please mention X" imports as "please mention X".
+
 ## Why this matters for new targets
 
 Detection thresholds are not comparable across targets (200 ng/mL for fentanyl vs 2500/1000 ng/mL for xylazine are set by each product's own clinical/forensic relevance). A class-of-analogs target (benzodiazepines, nitazenes) will need several model molecules as a panel rather than one headline rate. So a new target starts by copying this classification logic and adjusting it, not by reusing it unchanged. See [Target Extension Recipe](Target-Extension-Recipe).

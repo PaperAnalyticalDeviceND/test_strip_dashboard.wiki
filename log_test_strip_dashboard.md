@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-03] update | Tester "Claude" notes imported into lot summaries (v1.8); data-entry review of FTS and XTS sheets
+
+- by: MaryaLieberman via claude-code
+- Reviewed both live sheets for data-entry errors (brand variants, near-duplicate lots, O/0, expirations, tester names) and gave Marya the row-level list; she fixed brand typos (Topaz, TN Scientific, Survive Sentinel) and expiration dates, then asked for rebuilds twice (runs 41702267440 and 41713631157, both success; v1.8 verified live in the published data).
+- Sentences a tester addresses to Claude in a notes field are now shown in the drawer summary as written; two exist (FTS carfentanil lots S01C25113 and S01251051). Rule and implementation in [Result Reading Logic](Result-Reading-Logic); the review checklist and still-open items in [Operational Runbook](Operational-Runbook).
+- Side finding, not changed: the FTS builder keeps only one of the two notes fields per submission for the log (`notes or other_notes`).
+
 ## [2026-11-01] ingest | Benzodiazepine source sheet located; plan and open questions recorded
 
 - by: MaryaLieberman via claude-code
