@@ -31,6 +31,8 @@ Catalog of all wiki pages, organized by category.
 
 - [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan) — Source sheet layout, service-account sharing, and open questions for the students
 
+- [Data Use Statement and AI-Crawler Opt-Out](Data-Use-Statement-and-Robots) — Drafted statement page (unpushed branch) and why the root robots.txt is on hold
+
 ## Features
 - [Lot Checking Progress Tracker](Lot-Checking-Progress-Tracker) — Per-strip-type completion checklist page, fed by a new lot-intake Google Form; also carries the "be on the lookout" list
 

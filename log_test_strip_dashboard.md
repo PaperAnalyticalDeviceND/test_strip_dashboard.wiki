@@ -7,6 +7,12 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-03] decision | Data use statement drafted; root robots.txt held
+
+- by: MaryaLieberman via claude-code
+- Drafted a Data Use & Protection Statement modeled on the UNC Opioid Data Lab's, built it as a separate `data-use.html` page with a footer button on every page, and added page-level AI opt-out meta tags, all on the unpushed branch `data-use-statement`. The statement text still needs Marya's edits before it can go to `main`.
+- A root `robots.txt` for AI crawlers was written, then removed from the branch: crawlers read it only at the `padproject.info` root, which is built from a different repo (`PaperAnalyticalDeviceND.github.io`, generated, `gh-pages` overwritten each publish), and it would apply to every project on the host. Marya is checking with other root-site users first. Details, the draft file and the steps to ship it are in [Data Use Statement and AI-Crawler Opt-Out](Data-Use-Statement-and-Robots).
+
 ## [2026-11-03] update | Tester "Claude" notes imported into lot summaries (v1.8); data-entry review of FTS and XTS sheets
 
 - by: MaryaLieberman via claude-code
