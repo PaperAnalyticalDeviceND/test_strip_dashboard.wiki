@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-03] update | Data use statement live; wording finalized
+
+- by: MaryaLieberman via claude-code
+- The Data Use & Protection Statement went live as `data-use.html` with a footer button on every page and `noai, noimageai` meta tags (dry run 41743967213, live runs 41744327656 and 41745600928, all success; button confirmed on all five live pages). Marya's wording decisions (copyright line, no-advertising clause kept, "No drug samples from clients..." sentence cut, "indexing" dropped, tester-names sentence removed) are in [Data Use Statement and AI-Crawler Opt-Out](Data-Use-Statement-and-Robots). The root `robots.txt` remains on hold pending other root-site users.
+
 ## [2026-11-03] decision | Data use statement drafted; root robots.txt held
 
 - by: MaryaLieberman via claude-code
