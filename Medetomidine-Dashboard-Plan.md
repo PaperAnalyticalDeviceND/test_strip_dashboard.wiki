@@ -7,33 +7,31 @@ tags: [medetomidine, mts, new-target, data-source, open-questions]
 
 # Medetomidine Dashboard (MTS) Plan
 
-Status 2026-11-13: sheet reviewed (re-checked the same day after detomidine was added), published 2025 data transcribed, Marya's answers to the first twelve questions recorded (below), follow-up corrections from the same day applied (panel change, racemic target, citation as submitter), a few questions still open. Nothing built; waiting for a test submission. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
+Status 2026-11-13: sheet reviewed (re-checked the same day: the form was re-linked to a new sheet with levamisole in and cetirizine out), published 2025 data transcribed, Marya's answers to the first twelve questions recorded (below), follow-up corrections from the same day applied (panel change, racemic target, citation as submitter), a few questions still open. Nothing built; waiting for a test submission. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
 
 ## Source
 
-- Sheet: "Medetomidine Lot Testing 2026 (Responses)", ID `1GpXdtvpK6ZtG_naGTwsMNUzsAJFoxXjhIda6j532ZlQ` (owner mlieberm@nd.edu, created 2026-11-13). The build's service account is already a Reader (checked in the permission list; no CI fetch run yet). A second sheet with the same title (`1QfOc3mbVpTx8lPY1fx9qOQvfND2C7W6pxEb6Fq7AFi4`) is in the trash; ignore it.
+- **Current sheet (from 2026-11-13 17:01):** "Medetomidine Lot Testing 2026 (Responses)", ID `1koQILquq7Wv_JxY2u-FDOSajGvdroeBv1NNXitGvaCo` (owner mlieberm@nd.edu). The form was re-linked to this new sheet, and the build's service account `id-dashboard-drive-reader` is already a Reader on it. No CI fetch has been run yet. Superseded sheets with the same title, ignore: `1GpXdtvpK6ZtG_naGTwsMNUzsAJFoxXjhIda6j532ZlQ` (the first one, 114 columns, still lists cetirizine), `17d502wXRFGIsjHfuJjXEM1r9wzPXa3cjN6tfnQiRLEg`, and `1QfOc3mbVpTx8lPY1fx9qOQvfND2C7W6pxEb6Fq7AFi4` (trash). The CI secret/config that will point at the sheet must use the current ID.
 - Form: "Medetomidine Lot Testing 2026", ID `1yn8-w2z1D-CzAec0dsbZI8pdgwdQqb9XN22CV6wNHhE` (the Drive connector cannot read form definitions, so answer choices are unknown).
-- The sheet had a header row and **no responses** at review time: 114 columns (112, plus `DETOM 2 mg/mL` and `DETOM 0.2 mg/mL` that Marya added later the same day). **Panel change not yet visible:** Marya then removed cetirizine and added levamisole in the form (form modified 16:55, sheet last changed 16:28). A form edit does not rewrite the sheet header; new questions get a column when the first response arrives and removed ones keep theirs (blank), so the final layout is only known after a test submission. Because the form keeps changing, the MTS builder should find columns by their header label (the text inside `[...]`) instead of fixed positions. Every column index below comes from that header and must be re-checked against a real response row.
+- The current sheet has a header row and **no responses** yet: 113 columns, **levamisole present (`LEVAM`) and cetirizine gone** (checked 2026-11-13, the panel is the 11 substances listed under Decisions). Detomidine now sits in alphabetical order within the interferent block instead of being appended after the notes, and the three extra packaging features moved up into the packaging block, so the layout is contiguous. The form can still change, so the MTS builder should find columns by their header label (the text inside `[...]`, e.g. `DETOM 2 mg/mL`) instead of fixed positions; the 25 strip columns in each true-positive block are labeled only `Strip 1`..`Strip 25`, so those two blocks must be told apart by position (500 ng/mL block first, then the photo column, then 1000 ng/mL). Column 1 is the tester's email address and must never be published.
 
-## Column layout (0-indexed, from the header)
+## Column layout (0-indexed, from the 2026-11-13 17:01 header)
 
 | Columns | Content |
 |---|---|
-| 0-10 | Timestamp, email, password, name, affiliation, two Funding/COI questions, brand, lot, expiration, how obtained (same as XTS) |
+| 0-10 | Timestamp, email (private), password (private), name, affiliation, two Funding/COI questions, brand, lot, expiration, how obtained (same as XTS) |
 | 11 | Packaging photos (up to 5 files) |
-| 12-21 | Packaging features present (brand, manufacturer, labeled medetomidine, limit of detection stated, lot, expiration, desiccant, scoop, water tool, storage temperature) |
-| 22-31 | Directions for use (foil directions, QR code, sample prep, 1-2 mg/mL range, dip time, earliest and latest read time, reading guide orientation, positive/negative/invalid shown, faint line shown) |
-| 32-56 | True positive, **500 ng/mL** medetomidine HCl, **25 strips**, intensity 0-10 |
-| 57 | Photo, 500 ng/mL results |
-| 58-82 | True positive, **1000 ng/mL**, **25 strips** |
-| 83 | Photo, 1000 ng/mL results |
-| 84-86 | True negative in DI water, **3 strips** |
-| 87-96 | Interferents at **2.0 mg/mL**, one strip each: caffeine, cetirizine, diphenhydramine, *ketamine, lidocaine, *methamphetamine, promethazine, quinine, romifidine, tizanidine |
-| 97-106 | Same ten at **0.2 mg/mL**, only for any substance positive or faint at 2.0 |
-| 112, 113 | **Detomidine** (DETOM) at 2.0 and at 0.2 mg/mL, appended after the packaging columns, so the interferent column lists are not contiguous (`HI = 87-96 + 112`, `LO = 97-106 + 113`) |
-| 107 | Photo, DI water and interference strips |
-| 108 | Notes |
-| 109-111 | Three packaging features added after the notes column: labeled as medetomidine, indicates which end to dip, max dip line present |
+| 12-24 | Packaging features present (brand, manufacturer, identified as medetomidine, limit of detection stated, lot, expiration, desiccant, scoop, water tool, storage temperature, strip labeled MED/MTO, which end to dip, max dip line) |
+| 25-33 | Directions for use (foil directions, QR code, sample prep, dip time, earliest and latest read time, reading guide orientation, positive/negative/invalid shown, faint line shown) |
+| 34-58 | True positive, **500 ng/mL** medetomidine HCl, **25 strips**, intensity 0-10 |
+| 59 | Photo, 500 ng/mL results |
+| 60-84 | True positive, **1000 ng/mL**, **25 strips** |
+| 85 | Photo, 1000 ng/mL results |
+| 86-88 | True negative in DI water, **3 strips** |
+| 89-99 | Interferents at **2.0 mg/mL**, one strip each: caffeine, diphenhydramine, detomidine, *ketamine, levamisole, lidocaine, *methamphetamine, promethazine, quinine, romifidine, tizanidine (11) |
+| 100-110 | Same eleven at **0.2 mg/mL**, only for any substance positive or faint at 2.0 |
+| 111 | Photo, DI water and interference strips |
+| 112 | Notes |
 
 ## Differences from XTS that drive the design
 
@@ -42,8 +40,8 @@ Status 2026-11-13: sheet reviewed (re-checked the same day after detomidine was 
 | True-positive conditions | 3 (2500 DI, 2500 hard tap, 1000 DI), 5 strips each per submission | **2 (500 DI, 1000 DI), 25 strips each per submission**; all DI water, no tap comparison |
 | True negative | 1 strip, water | **3 strips**, DI water |
 | Interferents | 11 at 3 levels (2.0, 0.7, 0.2 mg/mL) | **11 at 2 levels (2.0, and 0.2 only as follow-up)**; no 0.7 level; caffeine, quinine and detomidine are new, MDMA, clonidine and apraclonidine are gone |
-| Photo columns | 2 (10, 71) | **4 (11, 57, 83, 107)** |
-| Packaging/directions checklists | not read by the build | present in the form (cols 12-31, 109-111) |
+| Photo columns | 2 (10, 71) | **4 (11, 59, 85, 111)** |
+| Packaging/directions checklists | not read by the build | present in the form (cols 12-33) |
 
 ## Build plan
 
