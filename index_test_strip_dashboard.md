@@ -30,6 +30,7 @@ Catalog of all wiki pages, organized by category.
 - [Target Extension Recipe](Target-Extension-Recipe) — Adding medetomidine / benzodiazepines / nitazenes; open design questions (bar colours, faint-line scoring) for the next target
 
 - [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan) — Source sheet layout, service-account sharing, and open questions for the students
+- [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan) — MTS sheet layout, differences from XTS, build plan, and open questions
 
 - [Data Use Statement and AI-Crawler Opt-Out](Data-Use-Statement-and-Robots) — Live data use statement page (footer button on every page, AI opt-out meta tags) and why the root robots.txt is on hold
 

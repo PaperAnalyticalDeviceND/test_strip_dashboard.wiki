@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-13] ingest | Medetomidine (MTS) sheet reviewed; plan and open questions recorded
+
+- by: MaryaLieberman via claude-code
+- Reviewed "Medetomidine Lot Testing 2026 (Responses)" (112 columns, no responses yet; service account already a Reader). Two true-positive concentrations (500 and 1000 ng/mL, 25 strips each), 3 DI-water true negatives, 10 interferents at 2.0 mg/mL with 0.2 mg/mL follow-up only, four photo columns. Plan modeled on XTS, with twelve open questions, in [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan). Nothing built.
+
 ## [2026-11-03] update | Data use statement live; wording finalized
 
 - by: MaryaLieberman via claude-code
