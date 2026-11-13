@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-13] decision | Medetomidine dashboard: first twelve questions answered
+
+- by: MaryaLieberman via claude-code
+- Decisions recorded in [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan): cells may hold 0-10 / Negative / Invalid / Did not run; 1-3 is inconclusive (XTS convention); `*` marks controlled substances, not dashboard-relevant; no 0.7 mg/mL level on purpose, and blanks at 2.0 or missing follow-ups must show as "still to be tested" in the tracker; 25 strips per concentration in one submission, testers pooled; true-negative minimum 3 and a water false positive stays a serious flaw; DSG Fentanyl/Medetomidine to be retested (medetomidine line only); 2025 data imported; packaging and directions as a separate drawer section with good/bad filters; XTS palette reused. Open: definition of good/bad packaging, detomidine as an expected cross-reactant, article-only substances, brand naming for published lots, a chiral-response tag, name/URL/photo columns. Waiting for a test submission.
+
 ## [2026-11-13] ingest | Published 2025 medetomidine data transcribed; detomidine column added to the plan
 
 - by: MaryaLieberman via claude-code

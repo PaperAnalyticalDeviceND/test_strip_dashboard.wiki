@@ -7,7 +7,7 @@ tags: [medetomidine, mts, new-target, data-source, open-questions]
 
 # Medetomidine Dashboard (MTS) Plan
 
-Status 2026-11-13: sheet reviewed (re-checked the same day after detomidine was added), published 2025 data transcribed, plan drafted, questions open. Nothing built. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
+Status 2026-11-13: sheet reviewed (re-checked the same day after detomidine was added), published 2025 data transcribed, Marya's answers to the first twelve questions recorded (below), seven questions still open. Nothing built; waiting for a test submission. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
 
 ## Source
 
@@ -66,23 +66,38 @@ Marya supplied the open-access article (Amate and Lieberman, "Chiral sensitivity
 - **Discrepancy:** the Methods paragraph says WiseBatch lot "MTM24100902"; Table 1, Table 2 and the figures say MTM24120002. The file uses MTM24120002.
 - **Different protocol from the 2026 form:** one strip per substance at 2 mg/mL, no 25-strip detection runs, no 0.2 mg/mL follow-up, so these lots would carry a "published study" label and stay out of the fit score (the 25-strip rule already excludes them).
 
-## Open questions (answer before building)
+## Decisions (Marya, 2026-11-13)
 
-1. **Cell encoding.** What can a strip cell contain: 0-10 only, or also "Negative", "Invalid", "Did not run"? The form definition is unreadable from here; one test submission (or a screenshot of the form's choices) settles it.
-2. **Direction and thresholds.** In XTS a line that is absent or faint counts as detected (0 = clear detection, 1-3 = faint/inconclusive, higher = line present). Does the same hold for the medetomidine strips and the 0-10 scorecard, with the same 1-3 "faint" band?
-3. **The asterisks** on `*KETA` and `*METH` in the interference columns: what do they mean, and should the dashboard show anything for them?
-4. **0.2 mg/mL follow-up.** Blank at 0.2 means "not run because the 2.0 mg/mL strip was clean". Treat a blank as "not characterized", never as a negative, as XTS does? And is there deliberately no 0.7 mg/mL level?
-5. **25 strips per submission.** Is one submission expected to hold all 25 strips per concentration (blank for strips not run), and is 25 per concentration the completion target as in the tracker? Pool several testers' submissions per lot as XTS does, or also show per-tester results?
-6. **True negatives.** 3 strips per submission: should the tracker's true-negative minimum change from 5 to 3? A positive on DI water stays a "serious flaw" in the summary?
-7. **Dual-analyte strips.** `DSG Fentanyl/Medetomidine` (lot D2507259) is currently in the FTS data. Will it also be tested here, and how should a dual strip appear (XTS notes say "results are described just for the xylazine test line")? Same question for 4-in-1 panels such as Survive Sentinel.
-8. **Published 2025 lots (answered: import).** Open details: show them as separate "published study" lots, or merge a lot with its 2026 data when both exist? Should the dashboard use the brand "Rapid Response" (used by XTS and FTS) or "BTNX" (used in the article and the intake tracker) for DOAB lots? Add the SI limit-of-detection and detomidine tables too?
-9. **Packaging and directions checklists** (cols 12-31, 109-111). Show them in the lot drawer, summarize them on a card, or only store them? XTS and FTS read none of them.
-10. **Palette and cutoffs.** Reuse XTS's three-part colour-blind-safe bars (detected, inconclusive, missed)? Marya asked to be asked about the palette for each new target. Reuse XTS's "at a glance" verdict cutoffs or set new ones?
-11. **Naming.** Page name and URL (`mts.html`, "Medetomidine (MTS)"), and which of the four photo columns count as "strip" photos in the gallery.
-12. **Detomidine.** It is a designed cross-reactant (positive on every lot at 2 mg/mL; the authors call it "a feature, not a bug"). If it counts as an ordinary interferent it will head every lot's interferent sentence and lower every lot's fit score. Show it separately as an expected cross-reactant? Same for the summary and the interference matrix.
-13. **Substances only in the article.** Levamisole (faint lines on every lot), xylazine, clonidine, dextromethorphan, heroin, tar heroin and fentanyl citrate were tested in 2025 but are not in the 2026 panel; caffeine, quinine and methamphetamine are in the form but not the article. Add levamisole to the form? In the dashboard, mark the article-only substances as "published study only" or leave them out of the matrix?
-14. **Chiral response tag.** Record dex-selective / needs-both / dex-responsive as a per-lot field (from the article for the 7 lots, entered by hand for new lots)? It matters to programs choosing strips for racemic street supply vs diverted dexmedetomidine.
-15. **Housekeeping.** Brand entries in the intake tracker that look wrong (a tester's name as a brand, the generic "Medetomidine"); correct them in the intake sheet before launch.
+1. **Cell values.** A strip cell can hold 0-10, "Negative", "Invalid" or "Did not run". The parser must treat "Negative" as a clear negative with no intensity, "Invalid" as excluded from counts, "Did not run" as not run. The exact strings should be checked against a real response row.
+2. **Direction and thresholds.** Same as XTS: 0 or no line = detected, 1-3 = inconclusive (faint), higher = negative. Confirmed by the 2025 article's "Neg-N" convention.
+3. **Asterisks** on ketamine and methamphetamine mean the substance is a controlled substance, which affects handling in the lab only. Not relevant to the dashboard (drop the `*` from labels).
+4. **Interference follow-up.** The missing 0.7 mg/mL level is intentional: a substance negative at 2.0 mg/mL is not rerun at a lower concentration. Blanks must be told apart: (a) blank at 0.2 because the 2.0 result was clean is complete; (b) a substance positive or faint at 2.0 with no 0.2 result is a **follow-up still to do**; (c) a substance blank or "Did not run" at 2.0 (for example unavailable for testing) is **still to be tested**. The lot tracking dashboard should list (b) and (c) per lot as "still needs to be tested".
+5. **25 strips.** One submission holds all 25 strips at each concentration; completion target stays 25 per concentration. Pooling testers per lot is fine.
+6. **True negatives.** 3 per submission; the tracker's minimum drops from 5 to 3. A positive in water is still a "serious flaw" in the summary.
+7. **Dual strips.** `DSG Fentanyl/Medetomidine` (D2507259) will be retested for this dashboard, reporting only the medetomidine line. A later dashboard will link the data for dual and multi-strip products.
+8. **2025 data.** Import where possible (done as `historical/mts_hrj_2025.json`).
+9. **Packaging and directions.** Show the packaging and directions checklists as their own lot-drawer section (separate from the performance summary), and add filters for "good" versus "bad" packaging and directions.
+10. **Palette and glance cutoffs.** Reuse the XTS colours for positive, inconclusive and negative, and the XTS at-a-glance band.
+11. **Name, URL and photo columns:** to be decided once real data is in the sheet.
+12. **Intake sheet** brand cleanup (a tester's name and the generic "Medetomidine" as brands): Marya will look at it.
+
+### What the decisions change in the build
+
+- Parser: `parse_result()` gains a `negative` kind (reads as a clear negative); everything else follows XTS. HI and LO column lists are explicit (DETOM is columns 112 and 113).
+- `completion_rules.py` MTS entry: targets 500 and 1000 DI (25 each), true negative min 3. The current rule only asks for a follow-up when a substance was positive at `hi_mg`; MTS also needs "every substance has a 2.0 mg/mL result". Decide whether that stricter rule applies to FTS and XTS too (it would change their completion counts).
+- Progress tracker and dashboard: a per-lot "still to test" list (cases b and c above).
+- Lot drawer: new Packaging and directions section, plus two filters on the lot list. The filters need a definition of "good" and "bad" (see questions below).
+- Controlled-substance asterisks stripped from the 2.0 and 0.2 labels in the header-to-key mapping.
+
+## Still open
+
+1. **Define "good" and "bad".** Which packaging and directions items are required? For example lot number, expiration date, identified as a medetomidine strip, limit of detection stated, dip time and reading time given, a reading guide with positive, negative and invalid shown. A simple count with a cutoff, or a list of must-haves plus a score? Are the two filters (packaging, directions) independent? (The form has 10 packaging items, 3 more added at the end, and 10 directions items.)
+2. **Detomidine.** It is a designed cross-reactant (positive on every lot at 2 mg/mL; the authors call it "a feature, not a bug"). Show it separately as an expected cross-reactant, so it does not head every lot's interferent sentence or lower every lot's score?
+3. **Substances only in the article.** Levamisole (faint lines on every lot), xylazine, clonidine, dextromethorphan, heroin, tar heroin and fentanyl citrate were tested in 2025 but are not in the 2026 panel. Add levamisole to the form? Show the article-only substances as "published study only", or leave them out of the matrix?
+4. **Published lots.** Show them as separate "published study" lots, or merge them with the 2026 data when the same lot is tested again? Brand for the DOAB lots: "Rapid Response" (used by XTS and FTS) or "BTNX" (article and intake tracker)? Also import the SI limit-of-detection and detomidine tables?
+5. **Chiral response tag.** Record dex-selective, needs-both or dex-responsive as a per-lot field (from the article for the 7 lots, entered by hand for new lots)?
+6. **Multi-strip lot-level view.** Out of scope here (a later dashboard), but the MTS page needs a note on the DSG strip saying only the medetomidine line is reported.
+7. **Name, URL and photo columns** (decision 11), once a test submission exists.
 
 ## See also
 
