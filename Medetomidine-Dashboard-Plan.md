@@ -7,13 +7,13 @@ tags: [medetomidine, mts, new-target, data-source, open-questions]
 
 # Medetomidine Dashboard (MTS) Plan
 
-Status 2026-11-13: sheet reviewed (re-checked the same day after detomidine was added), published 2025 data transcribed, Marya's answers to the first twelve questions recorded (below), seven questions still open. Nothing built; waiting for a test submission. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
+Status 2026-11-13: sheet reviewed (re-checked the same day after detomidine was added), published 2025 data transcribed, Marya's answers to the first twelve questions recorded (below), follow-up corrections from the same day applied (panel change, racemic target, citation as submitter), a few questions still open. Nothing built; waiting for a test submission. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
 
 ## Source
 
 - Sheet: "Medetomidine Lot Testing 2026 (Responses)", ID `1GpXdtvpK6ZtG_naGTwsMNUzsAJFoxXjhIda6j532ZlQ` (owner mlieberm@nd.edu, created 2026-11-13). The build's service account is already a Reader (checked in the permission list; no CI fetch run yet). A second sheet with the same title (`1QfOc3mbVpTx8lPY1fx9qOQvfND2C7W6pxEb6Fq7AFi4`) is in the trash; ignore it.
 - Form: "Medetomidine Lot Testing 2026", ID `1yn8-w2z1D-CzAec0dsbZI8pdgwdQqb9XN22CV6wNHhE` (the Drive connector cannot read form definitions, so answer choices are unknown).
-- The sheet had a header row and **no responses** at review time: 114 columns (112, plus `DETOM 2 mg/mL` and `DETOM 0.2 mg/mL` that Marya added later the same day). Every column index below comes from that header and must be re-checked against a real response row.
+- The sheet had a header row and **no responses** at review time: 114 columns (112, plus `DETOM 2 mg/mL` and `DETOM 0.2 mg/mL` that Marya added later the same day). **Panel change not yet visible:** Marya then removed cetirizine and added levamisole in the form (form modified 16:55, sheet last changed 16:28). A form edit does not rewrite the sheet header; new questions get a column when the first response arrives and removed ones keep theirs (blank), so the final layout is only known after a test submission. Because the form keeps changing, the MTS builder should find columns by their header label (the text inside `[...]`) instead of fixed positions. Every column index below comes from that header and must be re-checked against a real response row.
 
 ## Column layout (0-indexed, from the header)
 
@@ -60,10 +60,11 @@ Marya supplied the open-access article (Amate and Lieberman, "Chiral sensitivity
 
 - **Lots:** BTNX (sold as Rapid Response) DOAB24080502, DOAB24100900 (early lots), DOAB24100902, DOAB25060002, DOAB25040024 (redesigned, labeled "dexmedetomidine"); WiseBatch (made by W.H.P.M.) MTM25050002 and MTM24120002. Four of them are already in the lot-intake tracker, under inconsistent brands: DOAB24080502 as "BTNX", DOAB24100900 as "Medetomidine", MTM24120002 under a tester's name, MTM25050002 as "Wisebatch".
 - **What it confirms about scoring:** the article's "Neg-N" notation is the XTS convention: a visible line of intensity N (1-10) is a negative; Neg-1 to Neg-3 is a faint line that "might be misread as a false positive"; Pos is no line. Per the manufacturers' directions any visible line, however faint, counts as negative.
-- **Results worth showing:** detomidine reads positive on all 7 lots at 2 mg/mL (and still positive at 0.07 mg/mL on the three tested BTNX lots; gone at 0.02); levamisole gives faint lines (Neg-2 to Neg-4) on all 7; every other substance reads a clear negative (Neg-4 or stronger), water Neg-9 on all lots.
+- **Results worth showing:** detomidine reads positive on all 7 lots at 2 mg/mL (and still positive at 0.07 mg/mL on the three tested BTNX lots; gone at 0.02); levamisole gives faint lines (Neg-2 to Neg-4) on all 7; every other substance reads a clear negative (Neg-4 or stronger), water Neg-9 on all lots. Detomidine is a different molecule from medetomidine, so these are observed results, not a design property (Marya, 2026-11-13); it is an ordinary interferent in the dashboard.
 - **New lot-level fact: chiral response.** Early BTNX lots need both enantiomers present (negative for pure dex or pure levo); the redesigned BTNX "dexmedetomidine" lots respond to dex; the WiseBatch lots respond to dex and are negative to pure levo. Nothing in the 2026 form records this, so it would be a per-lot tag on the dashboard.
 - **Not in the article's tables (plotted only or in the SI):** per-lot limits of detection in DI and tap water and at 5 and 38 °C (Figures 2 and 3; range 500-2000 ng/mL in DI water), detomidine lowest-positive concentrations (SI Table S2), the full dex:levo grid (SI Table 4). Not transcribed from graphs. The SI is `Supplemental Information MTS chiral sensitivity.docx` in the paper's Documents folder.
 - **Discrepancy:** the Methods paragraph says WiseBatch lot "MTM24100902"; Table 1, Table 2 and the figures say MTM24120002. The file uses MTM24120002.
+- **Submitter:** each published lot carries the article citation as its submitter; merging with 2026 results for the same lot comes later.
 - **Different protocol from the 2026 form:** one strip per substance at 2 mg/mL, no 25-strip detection runs, no 0.2 mg/mL follow-up, so these lots would carry a "published study" label and stay out of the fit score (the 25-strip rule already excludes them).
 
 ## Decisions (Marya, 2026-11-13)
@@ -80,6 +81,10 @@ Marya supplied the open-access article (Amate and Lieberman, "Chiral sensitivity
 10. **Palette and glance cutoffs.** Reuse the XTS colours for positive, inconclusive and negative, and the XTS at-a-glance band.
 11. **Name, URL and photo columns:** to be decided once real data is in the sheet.
 12. **Intake sheet** brand cleanup (a tester's name and the generic "Medetomidine" as brands): Marya will look at it.
+13. **Interferent panel (revised).** Cetirizine removed and levamisole added to the form; planned panel: caffeine, diphenhydramine, ketamine, lidocaine, methamphetamine, promethazine, quinine, romifidine, tizanidine, detomidine, levamisole (11). Detomidine is an ordinary interferent (no special treatment).
+14. **Racemic target.** The dashboard tests racemic medetomidine HCl (500 and 1000 ng/mL in DI water) and must say so on the page and in the summary wording; the article's enantiomer findings apply to the 7 published lots.
+15. **Packaging and directions quality:** deferred ("we'll deal with it later"); decision 9's section and filters wait for a definition of good and bad.
+16. **Published lots:** the article citation is the submitter; merge with 2026 data for the same lot later.
 
 ### What the decisions change in the build
 
@@ -91,13 +96,14 @@ Marya supplied the open-access article (Amate and Lieberman, "Chiral sensitivity
 
 ## Still open
 
-1. **Define "good" and "bad".** Which packaging and directions items are required? For example lot number, expiration date, identified as a medetomidine strip, limit of detection stated, dip time and reading time given, a reading guide with positive, negative and invalid shown. A simple count with a cutoff, or a list of must-haves plus a score? Are the two filters (packaging, directions) independent? (The form has 10 packaging items, 3 more added at the end, and 10 directions items.)
-2. **Detomidine.** It is a designed cross-reactant (positive on every lot at 2 mg/mL; the authors call it "a feature, not a bug"). Show it separately as an expected cross-reactant, so it does not head every lot's interferent sentence or lower every lot's score?
-3. **Substances only in the article.** Levamisole (faint lines on every lot), xylazine, clonidine, dextromethorphan, heroin, tar heroin and fentanyl citrate were tested in 2025 but are not in the 2026 panel. Add levamisole to the form? Show the article-only substances as "published study only", or leave them out of the matrix?
-4. **Published lots.** Show them as separate "published study" lots, or merge them with the 2026 data when the same lot is tested again? Brand for the DOAB lots: "Rapid Response" (used by XTS and FTS) or "BTNX" (article and intake tracker)? Also import the SI limit-of-detection and detomidine tables?
-5. **Chiral response tag.** Record dex-selective, needs-both or dex-responsive as a per-lot field (from the article for the 7 lots, entered by hand for new lots)?
-6. **Multi-strip lot-level view.** Out of scope here (a later dashboard), but the MTS page needs a note on the DSG strip saying only the medetomidine line is reported.
-7. **Name, URL and photo columns** (decision 11), once a test submission exists.
+1. **Brand for the published DOAB lots:** "Rapid Response" (used by XTS and FTS) or "BTNX" (used in the article and the intake tracker)?
+2. **Substances only in the article** (xylazine, clonidine, dextromethorphan, heroin, tar heroin, fentanyl citrate, cetirizine is now dropped from the form but has published results): show them in the matrix as "published study only", or leave them out? (Levamisole is now in the panel.)
+3. **Chiral response tag:** record dex-selective, needs-both or dex-responsive per lot (from the article for the 7 lots, entered by hand for new lots)? The 2026 target is racemic medetomidine, so this is background on how each strip responds to the enantiomers.
+4. **SI tables:** import the supplementary limit-of-detection and detomidine tables too (`Supplemental Information MTS chiral sensitivity.docx`)?
+5. **Multi-strip note** on the DSG fentanyl/medetomidine strip: only the medetomidine line is reported here.
+6. **Page name, URL, photo columns:** once a test submission exists.
+7. **Packaging and directions quality:** later.
+8. **Strict completion rule** (every substance needs a 2.0 mg/mL result): apply to FTS and XTS as well as MTS?
 
 ## See also
 

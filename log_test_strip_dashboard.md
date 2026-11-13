@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-13] decision | Medetomidine plan corrections: panel change, racemic target, citation as submitter
+
+- by: MaryaLieberman via claude-code
+- Cetirizine removed and levamisole added in the form (not yet in the sheet header: the sheet only changes when a response arrives, so the MTS builder should find columns by header label). Detomidine is an ordinary interferent, not a designed cross-reactant. The dashboard tests racemic medetomidine HCl and must say so. Published 2025 lots carry the article citation as their submitter (merge with 2026 data later). Packaging and directions quality deferred. See [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan).
+
 ## [2026-11-13] decision | Medetomidine dashboard: first twelve questions answered
 
 - by: MaryaLieberman via claude-code
