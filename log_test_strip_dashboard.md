@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-13] decision | Medetomidine: new response sheet and tester photo sheets
+
+- by: MaryaLieberman via claude-code
+- The form was re-linked to a new response sheet (113 columns, levamisole present, cetirizine gone; the older sheets are superseded), and the plan page now records the new ID and layout. Added a three-page Word template for photographing strips (500 ng/mL, 1000 ng/mL, and blanks + interferences), committed on `mts-plan`. See [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan).
+
 ## [2026-11-13] decision | Medetomidine plan corrections: panel change, racemic target, citation as submitter
 
 - by: MaryaLieberman via claude-code

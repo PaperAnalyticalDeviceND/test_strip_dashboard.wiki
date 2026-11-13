@@ -92,6 +92,17 @@ Marya supplied the open-access article (Amate and Lieberman, "Chiral sensitivity
 - Lot drawer: new Packaging and directions section, plus two filters on the lot list. The filters need a definition of "good" and "bad" (see questions below).
 - Controlled-substance asterisks stripped from the 2.0 and 0.2 labels in the header-to-key mapping.
 
+## Tester photo sheets
+
+A three-page Word template, `docs/mts_strip_photo_sheets.docx`, committed on the `mts-plan` branch of the main repo (`b8b432a`, pushed). Testers tape the strips onto it and photograph the whole page for the form's photo upload fields (500 ng/mL, 1000 ng/mL, and the DI water + interference photo).
+
+- **Page 1:** 25 strips at 500 ng/mL racemic medetomidine HCl in DI water, positions numbered 1-25 (match `Strip 1`..`Strip 25` in the form). **Page 2:** the same at 1000 ng/mL. **Page 3:** 3 DI water blanks, then 11 interferences at 2.0 mg/mL, then the same 11 at 0.20 mg/mL (marked follow-up only), in the form's order: CAFFEINE, DIPHEN, DETOM, *KETA, LEVAM, LIDO, *METH, PROMETH, QUININE, ROMI, TIZA. That is 25 positions per page.
+- **Header on every page:** "MEDETOMIDINE test strips" plus boxes for brand, lot number, expiration date, date tested, tester name or initials.
+- **Per position:** label, shaded dashed tape box 4.0 in tall (strips are at most 4 in long, 3-5 mm wide), an empty box for the test line intensity (0-10), and tick boxes Inv (invalid, control line did not develop) and Neg (negative).
+- **Print layout:** US Letter landscape; 0.5 in margins on the two short sides and on the top, 1.0 in on the bottom. The instructions (and, on page 3, the substance key) are printed in the footer, inside the 1.0 in margin.
+- **Assumptions to revisit:** the instructions say to tape strips "dip end down" (my assumption, not a lab rule); the 1.0 in margin is on the bottom (could be the top). If the form's interferent panel changes, page 3 labels and key must be edited by hand, since the template is not generated from the sheet.
+- Built with python-docx and checked by opening it in Word and exporting to PDF (3 pages). The generator script was in a temporary scratchpad and is not kept; edit the .docx directly.
+
 ## Still open
 
 1. **Brand for the published DOAB lots:** "Rapid Response" (used by XTS and FTS) or "BTNX" (used in the article and the intake tracker)?
