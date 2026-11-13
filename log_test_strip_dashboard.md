@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-13] ingest | Published 2025 medetomidine data transcribed; detomidine column added to the plan
+
+- by: MaryaLieberman via claude-code
+- Marya shared the open-access HRJ article on medetomidine strip chiral sensitivity. Its 7 lots, per-lot 2 mg/mL interference table and enantiomer-response grid are transcribed to `historical/mts_hrj_2025.json` (branch `mts-plan`, unpushed). The 2026 sheet gained detomidine (DETOM) columns 112 and 113, so the plan now has 11 interferents with non-contiguous columns. [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan) updated with the published-data section and three new questions (detomidine as an expected cross-reactant, article-only substances, a chiral-response tag).
+
 ## [2026-11-13] ingest | Medetomidine (MTS) sheet reviewed; plan and open questions recorded
 
 - by: MaryaLieberman via claude-code
