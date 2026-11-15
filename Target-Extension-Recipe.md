@@ -37,6 +37,14 @@ In `.github/workflows/weekly-update.yml`, add a fetch step (`fetch_drive.py` wit
 
 > Benzodiazepine (BTS) specifics and questions for the students: [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan).
 
+## Required on every page: the University disclaimer (2026-11-15)
+
+Every lot checking dashboard page, including every future one (medetomidine, benzodiazepine, nitazene, carfentanil, any new target, tracker or stats page), must carry this note at the bottom, in the footer:
+
+> These results are solely the responsibility of the Lieberman Lab and technical contributors to the lot checking project.  They do not represent the official views of the University of Notre Dame.
+
+It is a bold highlighted box (`<p class="disclaimer" role="note">` with a `.disclaimer` rule in the page's CSS), placed as the last element of the page's footer. It is currently on the hub, FTS, XTS, lot progress tracker, methodology, data use, and stats pages (dashboard v1.10, `templates/*_template.html`). When you copy `templates/xts_template.html` to start a new target, keep the box and its CSS rule; if you add any new standalone page or template, add them there too. Marya asked for this on 2026-11-15; the wording is hers and should not be edited without asking.
+
 ## Open design questions for the next target (BTS / MTS)
 
 Decide these with Marya *before* building the third dashboard, not after; each is a place where FTS and XTS currently differ.

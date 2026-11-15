@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-15] decision | University disclaimer on every dashboard page, now and in future
+
+- by: MaryaLieberman via claude-code
+- Added a prominent note to the bottom of every page (hub, FTS, XTS, progress tracker, methodology, data use, stats; v1.10): "These results are solely the responsibility of the Lieberman Lab and technical contributors to the lot checking project.  They do not represent the official views of the University of Notre Dame." All future lot checking dashboard pages must carry it. Recorded in [Target Extension Recipe](Target-Extension-Recipe#required-on-every-page-the-university-disclaimer-2026-11-15).
+
 ## [2026-11-15] decision | Carfentanil strips: banner and no ranking on the FTS dashboard; carfentanil dashboard planned
 
 - by: MaryaLieberman via claude-code
