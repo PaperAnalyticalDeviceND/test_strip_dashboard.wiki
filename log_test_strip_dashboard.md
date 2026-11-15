@@ -7,6 +7,11 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-11-15] decision | Carfentanil strips: banner and no ranking on the FTS dashboard; carfentanil dashboard planned
+
+- by: MaryaLieberman via claude-code
+- Carfentanil strips are not designed to detect fentanyl, so scoring them on fentanyl at 200 ng/mL was unfair. The FTS dashboard (v1.9) now identifies them by "carfent" in brand or lot, shows the banner "Carfentanil strips are not designed to detect fentanyl", excludes them from pooled rates, the peer pool and all ranking. A separate carfentanil dashboard is needed later. See [Carfentanil Dashboard Plan](Carfentanil-Dashboard-Plan) and [Result Reading Logic](Result-Reading-Logic).
+
 ## [2026-11-13] decision | Medetomidine: new response sheet and tester photo sheets
 
 - by: MaryaLieberman via claude-code

@@ -31,6 +31,7 @@ Catalog of all wiki pages, organized by category.
 
 - [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan) — Source sheet layout, service-account sharing, and open questions for the students
 - [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan) — MTS sheet layout, differences from XTS, build plan, tester photo sheets, and open questions
+- [Carfentanil Dashboard Plan](Carfentanil-Dashboard-Plan) — Planned carfentanil dashboard; how the FTS dashboard treats carfentanil strips until then (banner, not ranked, excluded from pooled rates)
 
 - [Data Use Statement and AI-Crawler Opt-Out](Data-Use-Statement-and-Robots) — Live data use statement page (footer button on every page, AI opt-out meta tags) and why the root robots.txt is on hold
 
