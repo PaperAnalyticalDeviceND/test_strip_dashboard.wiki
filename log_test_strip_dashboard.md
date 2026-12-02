@@ -7,6 +7,15 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-12-01] decision | Medetomidine draft dashboard built, watermarked, linked from the hub
+
+- by: MaryaLieberman via claude-code
+- Built `build_mts.py`, `templates/mts_template.html` and the MTS completion rules, merged `mts-plan`, and added fetch and build steps to the weekly workflow. The page is live as a DRAFT (watermark, banner, noindex) and the hub card links to it, labeled "Under construction". The progress tracker does not link to it (`common.MTS_DRAFT`).
+- Published 2025 lots are included for racemic medetomidine only: 2 mg/mL interference, detomidine at 0.2 mg/mL (SI Table S2), and detection at 500 and 1000 ng/mL in DI water derived from the LODs in SI Table S1 and Figure 2. Nothing for pure enantiomers, tap water, temperature or 2500 ng/mL.
+- Interference wording separates "not tested" from "tested, no false positive": the published study ran each substance once at 2 mg/mL, except detomidine.
+- The service account needed read access to the form's "File responses" folder, not just the sheet, before photos downloaded.
+- Details and the release checklist: [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan).
+
 ## [2026-11-15] decision | University disclaimer on every dashboard page, now and in future
 
 - by: MaryaLieberman via claude-code

@@ -7,13 +7,49 @@ tags: [medetomidine, mts, new-target, data-source, open-questions]
 
 # Medetomidine Dashboard (MTS) Plan
 
-Status 2026-11-13: sheet reviewed (re-checked the same day: the form was re-linked to a new sheet with levamisole in and cetirizine out), published 2025 data transcribed, Marya's answers to the first twelve questions recorded (below), follow-up corrections from the same day applied (panel change, racemic target, citation as submitter), a few questions still open. Nothing built; waiting for a test submission. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
+Status 2026-12-01: a **draft dashboard is built and live** (watermarked DRAFT, labeled "under construction", linked from the hub), built from the first test submission plus the 7 published 2025 lots. See [Draft dashboard](#draft-dashboard-built-2026-12-01) below. Earlier status (2026-11-13): sheet reviewed, published 2025 data transcribed, first twelve questions answered, racemic target and citation-as-submitter decided. Modeled on the xylazine dashboard (`build_xts.py`, `templates/xts_template.html`), per [Target Extension Recipe](Target-Extension-Recipe).
+
+## Draft dashboard (built 2026-12-01)
+
+Live at https://padproject.info/test_strip_dashboard/mts.html as a **DRAFT**: a diagonal DRAFT watermark and a "Draft, under construction" banner are on the page, the page asks search engines not to index it, and the hub card for Medetomidine links to it but is labeled "Under construction". These marks stay until Marya approves the dashboard.
+
+### What was built
+
+- **`build_mts.py`**: finds the form's columns by header text (`find_columns`) and stops with an error if a block has the wrong size (25 strips at 500 and at 1000 ng/mL, 3 water blanks, 11 interferents at 2.0 and at 0.2 mg/mL). It never reads the email and shared-password columns. The photo columns are 11, 59, 85 and 111; the build prints them, and the workflow's `--photo-column` values must match.
+- **`templates/mts_template.html`**: generated once from the XTS template and then edited by hand (the generating script was not kept, so edit the template directly). Two detection panels (500 and 1000 ng/mL, DI water), no tap-water comparison, no 0.7 mg/mL level, a "still to do" list per lot, and the published-study lots.
+- **`completion_rules.py`**: an `MTS` entry (25 strips at each concentration, at least 3 water blanks, the 11 interferents, 2.0 mg/mL with a 0.2 mg/mL follow-up).
+- **Workflow** (`weekly-update.yml`): fetch and build steps for the medetomidine sheet, and `git add mts.html` in the publish step.
+- **Hub**: the Medetomidine card is now a link (badge "Under construction", button "Dashboard under construction (draft)").
+
+### How results are read
+
+- The form's cells are phrases: "Positive (test line intensity = 0)" and "Negative (intensity 4-10)" (the interferent blocks write "intensity = 4-10"). The parser takes the lowest number in a cell: 0 is a positive with no test line (detected), 1-3 a faint line (inconclusive), 4 and above a miss or negative. A cell with only the word "Negative" is a clear negative; "Invalid" and "Did not run" are excluded. The wording for faint and invalid choices has not been seen yet; the build prints a WARNING listing any wording it does not recognize.
+- For interference, a faint line still counts as a flagged result (as in XTS).
+- **"Not tested" is never worded as "no false positive."** Each lot summary says which concentrations were actually run for each substance, and substances never run are listed as not tested. Per lot, "still to do" lists a substance with no 2.0 mg/mL result, and a substance that was positive or faint at 2.0 mg/mL with no 0.2 mg/mL follow-up. A clean result at 2.0 mg/mL needs no follow-up.
+
+### Published 2025 lots (racemic medetomidine only)
+
+The 7 lots from Amate and Lieberman (Harm Reduct J 2025) appear as "Published study" lots, with the article as submitter, and are kept out of the pooled rates and the summary band. Marya's rule (2026-12-01): only racemic medetomidine at the dashboard's own conditions, 500 and 1000 ng/mL in DI water; nothing for pure dexmedetomidine or levomedetomidine, tap water, temperature or 2500 ng/mL. The data are in `historical/mts_hrj_2025.json`.
+
+- **Interference:** the 2 mg/mL results for the 8 panel substances the article tested (not caffeine, methamphetamine or quinine; those show as not tested). Only detomidine was tested lower: 0.2 mg/mL on DOAB24080502, DOAB24100900 and DOAB24100902 (SI Table S2), positive on all three. Every other substance was run once at 2 mg/mL, so nothing below 2 mg/mL is known for them.
+- **Detection:** shown for the four lots sold as "Medetomidine" only. The limit of detection (LOD, lowest concentration at which all 3 replicate strips read positive; SI Table S1) in DI water is 1200 ng/mL for DOAB24080502, 2000 for DOAB24100900, 700 for MTM25050002 and 1000 for MTM24120002. At 1000 ng/mL that gives "all 3 detected" for MTM25050002 and MTM24120002 and "not all 3 detected" for the other two. At 500 ng/mL only MTM25050002 has a data point in Figure 2 (0% positive, read by eye from the figure, so check it against the authors' raw data before quoting); the other three show "not reported".
+- **Not shown:** the three lots labeled "Dexmedetomidine" (DOAB24100902, DOAB25060002, DOAB25040024), because their LODs were measured with pure dexmedetomidine. They carry interference results only.
+
+### Photos and Drive access
+
+The service account `id-dashboard-drive-reader` must be able to read the form's upload folders, not just the sheet. Sharing the response sheet alone, or one question's subfolder, left every photo as "not found" (404). Sharing the parent folder "Medetomidine Lot Testing 2026 (File responses)" with the account as a Viewer (2026-12-01) fixed it and covers future uploads.
+
+### Draft flag and how to release it
+
+- `common.MTS_DRAFT = True` keeps the progress tracker from linking to the page. `build_progress.py` accepts the built `mts.html` as an optional sixth argument, but the workflow does not pass it yet, so medetomidine lots still show as "testing status not yet supported" in the tracker.
+- To release: remove the DRAFT watermark, banner, CSS block and the noindex tag from `templates/mts_template.html`; turn the hub card into a live card with stats (`__MTS_*__` placeholders in `build_hub.py`); pass `mts.html` to `build_progress.py` in the workflow; set `MTS_DRAFT = False`; push and rebuild.
+- The only submission so far is a test entry (Instanosis lot MEDCK3, entered 2026-12-01). It shows on the live draft until real submissions arrive.
 
 ## Source
 
-- **Current sheet (from 2026-11-13 17:01):** "Medetomidine Lot Testing 2026 (Responses)", ID `1koQILquq7Wv_JxY2u-FDOSajGvdroeBv1NNXitGvaCo` (owner mlieberm@nd.edu). The form was re-linked to this new sheet, and the build's service account `id-dashboard-drive-reader` is already a Reader on it. No CI fetch has been run yet. Superseded sheets with the same title, ignore: `1GpXdtvpK6ZtG_naGTwsMNUzsAJFoxXjhIda6j532ZlQ` (the first one, 114 columns, still lists cetirizine), `17d502wXRFGIsjHfuJjXEM1r9wzPXa3cjN6tfnQiRLEg`, and `1QfOc3mbVpTx8lPY1fx9qOQvfND2C7W6pxEb6Fq7AFi4` (trash). The CI secret/config that will point at the sheet must use the current ID.
+- **Current sheet (from 2026-11-13 17:01):** "Medetomidine Lot Testing 2026 (Responses)", ID `1koQILquq7Wv_JxY2u-FDOSajGvdroeBv1NNXitGvaCo` (owner mlieberm@nd.edu). The form was re-linked to this new sheet, and the build's service account `id-dashboard-drive-reader` is already a Reader on it. The weekly workflow now fetches it (first run 2026-12-01). Superseded sheets with the same title, ignore: `1GpXdtvpK6ZtG_naGTwsMNUzsAJFoxXjhIda6j532ZlQ` (the first one, 114 columns, still lists cetirizine), `17d502wXRFGIsjHfuJjXEM1r9wzPXa3cjN6tfnQiRLEg`, and `1QfOc3mbVpTx8lPY1fx9qOQvfND2C7W6pxEb6Fq7AFi4` (trash). The CI secret/config that will point at the sheet must use the current ID.
 - Form: "Medetomidine Lot Testing 2026", ID `1yn8-w2z1D-CzAec0dsbZI8pdgwdQqb9XN22CV6wNHhE` (the Drive connector cannot read form definitions, so answer choices are unknown).
-- The current sheet has a header row and **no responses** yet: 113 columns, **levamisole present (`LEVAM`) and cetirizine gone** (checked 2026-11-13, the panel is the 11 substances listed under Decisions). Detomidine now sits in alphabetical order within the interferent block instead of being appended after the notes, and the three extra packaging features moved up into the packaging block, so the layout is contiguous. The form can still change, so the MTS builder should find columns by their header label (the text inside `[...]`, e.g. `DETOM 2 mg/mL`) instead of fixed positions; the 25 strip columns in each true-positive block are labeled only `Strip 1`..`Strip 25`, so those two blocks must be told apart by position (500 ng/mL block first, then the photo column, then 1000 ng/mL). Column 1 is the tester's email address and must never be published.
+- As of 2026-11-13 the sheet had a header row and **no responses**; the first test submission arrived 2026-12-01 and confirmed this layout: 113 columns, **levamisole present (`LEVAM`) and cetirizine gone** (checked 2026-11-13, the panel is the 11 substances listed under Decisions). Detomidine now sits in alphabetical order within the interferent block instead of being appended after the notes, and the three extra packaging features moved up into the packaging block, so the layout is contiguous. The form can still change, so the MTS builder should find columns by their header label (the text inside `[...]`, e.g. `DETOM 2 mg/mL`) instead of fixed positions; the 25 strip columns in each true-positive block are labeled only `Strip 1`..`Strip 25`, so those two blocks must be told apart by position (500 ng/mL block first, then the photo column, then 1000 ng/mL). Column 1 is the tester's email address and must never be published.
 
 ## Column layout (0-indexed, from the 2026-11-13 17:01 header)
 
@@ -43,13 +79,13 @@ Status 2026-11-13: sheet reviewed (re-checked the same day: the form was re-link
 | Photo columns | 2 (10, 71) | **4 (11, 59, 85, 111)** |
 | Packaging/directions checklists | not read by the build | present in the form (cols 12-33) |
 
-## Build plan
+## Build plan (done 2026-12-01; see Draft dashboard above)
 
 1. **`build_mts.py`** copied from `build_xts.py`: new `COL`, panels `TP_500_DI = 32..56`, `TP_1000_DI = 58..82`, `TN_WATER = 84..86`, 10-substance `SUBSTANCES`/`SUB_LABEL` (11 substances; DETOM last), explicit `HI`/`LO` column lists because DETOM is not contiguous (drop `MED`), 4 photo columns. Reuse `parse_result()` once the cell encoding is confirmed. Run every date column through `excel_serial_to_dt()`.
 2. **`templates/mts_template.html`** copied from the XTS template: two detection conditions instead of three, drop the hard-tap comparison and the 0.7 mg/mL level from the matrix and lot drawers, the v1.7 summary rules (verdict, detection "500 and 1000 ng/mL in DI water", water false positive as a serious flaw, interferents below 2 mg/mL, expiration last; tester sentences addressed to Claude), structure thumbnails for caffeine and quinine, a medetomidine faint-line example photo for the popover, an "at a glance" band with its own thresholds.
 3. **`completion_rules.py`**: add an `MTS` entry (targets 500 and 1000 DI, true negative, 11 interferents, `hi_mg` 2.0, `follow_up_mgs` [0.2]); `build_progress.py` then computes status for the 7 MTS lots now shown as "testing status not yet supported" (AllTest x3, BTNX, Wisebatch, plus rows entered with brand "Afton Mosley" and "Medetomidine").
 4. **Hub**: promote the existing "Medetomidine (Planned)" card to a live card, add `__MTS_*__` placeholders and a line in the landing-page story; methodology page note.
-5. **Workflow**: fetch step with the sheet ID and `--photo-column 11 57 83 107`, build step before the hub step; extend `build_hub.py` and `build_progress.py` arguments.
+5. **Workflow**: fetch step with the sheet ID and `--photo-column 11 59 85 111` (the earlier 57/83/107 was a miscount), build step before the hub step; extend `build_hub.py` and `build_progress.py` arguments.
 6. **Verify** with a test submission, then a dry run, then live. The parser cannot be tested without at least one response row.
 
 ## Published 2025 data (Harm Reduction Journal)
@@ -105,14 +141,16 @@ A three-page Word template, `docs/mts_strip_photo_sheets.docx`, committed on the
 
 ## Still open
 
-1. **Brand for the published DOAB lots:** "Rapid Response" (used by XTS and FTS) or "BTNX" (used in the article and the intake tracker)?
-2. **Substances only in the article** (xylazine, clonidine, dextromethorphan, heroin, tar heroin, fentanyl citrate, cetirizine is now dropped from the form but has published results): show them in the matrix as "published study only", or leave them out? (Levamisole is now in the panel.)
-3. **Chiral response tag:** record dex-selective, needs-both or dex-responsive per lot (from the article for the 7 lots, entered by hand for new lots)? The 2026 target is racemic medetomidine, so this is background on how each strip responds to the enantiomers.
-4. **SI tables:** import the supplementary limit-of-detection and detomidine tables too (`Supplemental Information MTS chiral sensitivity.docx`)?
-5. **Multi-strip note** on the DSG fentanyl/medetomidine strip: only the medetomidine line is reported here.
-6. **Page name, URL, photo columns:** once a test submission exists.
-7. **Packaging and directions quality:** later.
-8. **Strict completion rule** (every substance needs a 2.0 mg/mL result): apply to FTS and XTS as well as MTS?
+Resolved 2026-12-01: **brand** is used exactly as testers enter it (a published lot keeps "BTNX (Rapid Response)" or "WiseBatch" unless a form lot has the same lot number, in which case the form's brand wins); **substances only in the article** are left out; the **chiral-response tag** is dropped (racemic only); the **page** is `mts.html` with photo columns 11, 59, 85, 111; the strict completion rule (every substance needs a 2.0 mg/mL result) is already how `completion_rules.py` works for every strip type.
+
+1. **Faint-line, invalid and did-not-run wording:** only "Positive (0)" and "Negative (4-10)" have been seen. Check the parser against the first real submission that uses the others.
+2. **The test row:** hide or replace it before release.
+3. **Tracker:** pass `mts.html` to the progress tracker when the dashboard is released.
+4. **Hub card:** live stats and a line in the landing-page story at release.
+5. **Display extras:** structure thumbnails for caffeine, detomidine and quinine, and a medetomidine example photo for the faint-line popover (it currently shows a xylazine strip and says so).
+6. **Packaging and directions quality:** deferred, with the lot-drawer section and filters (decision 9).
+7. **Multi-strip note** on the DSG fentanyl/medetomidine strip: only the medetomidine line is reported here.
+8. **SI Tables S3 and S4** (enantiomer mixtures) are not used, by the racemic-only rule.
 
 ## See also
 
