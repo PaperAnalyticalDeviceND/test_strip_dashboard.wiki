@@ -31,6 +31,7 @@ Catalog of all wiki pages, organized by category.
 
 - [Benzodiazepine Dashboard Plan](Benzodiazepine-Dashboard-Plan) — Source sheet layout, service-account sharing, and open questions for the students
 - [Medetomidine Dashboard Plan](Medetomidine-Dashboard-Plan) — the live DRAFT medetomidine dashboard (what was built, published-lot rules, release checklist), MTS sheet layout, differences from XTS, tester photo sheets, and open questions
+- [Xylazine Dashboard 2026 Form](Xylazine-Dashboard-2026-Form) — builder switched to the new xylazine form (header-based columns, 10-interferent panel, 25-strip panels), DRAFT page and release checklist
 - [Xylazine Tester Photo Sheets](Xylazine-Tester-Photo-Sheets) — five-page printable sheets for the new xylazine form (three detection pages, blanks plus 2.0 mg/mL interferents, 0.7 and 0.2 mg/mL follow-ups), generator script, items to confirm against the form
 - [Carfentanil Dashboard Plan](Carfentanil-Dashboard-Plan) — Planned carfentanil dashboard; how the FTS dashboard treats carfentanil strips until then (banner, not ranked, excluded from pooled rates)
 

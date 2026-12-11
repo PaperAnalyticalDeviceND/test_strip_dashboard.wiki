@@ -16,7 +16,8 @@ Lab members and outside labs log lot-testing results through Google Forms; each 
 | Target | Sheet ID | Photo columns (0-indexed) | Column letters |
 |---|---|---|---|
 | FTS (fentanyl) | `1Rlj5yWXoaa18aLsdI3L0Hri6RAq6MRvl6Rmxjycuo2Y` | 12, 51 | M (product/packaging), AZ (strips) |
-| XTS (xylazine) | `1qYtKDqcohHx9rJ3bx4wJ6injxoIY592twVzGwKtEzg4` | 10, 71 | K (product/packaging), BT (strips) |
+| XTS (xylazine) | `1tNFIoefrNyWtAOhKNQEQJYEibgKOS5oxHGzYBnxPKZw` (2026 form, from 2026-12-11; the 2025 sheet `1qYtKDqcohHx9rJ3bx4wJ6injxoIY592twVzGwKtEzg4` is superseded) | 11, 59, 85, 111, 145, 146 | L (packaging), BH, CH, DH, EP, EQ (the five strip photos) |
+| MTS (medetomidine) | `1koQILquq7Wv_JxY2u-FDOSajGvdroeBv1NNXitGvaCo` | 11, 59, 85, 111 | L (packaging), BH, CH, DH (strips) |
 
 Each sheet has two photo-upload questions — one for product/packaging, one for the strips themselves — merged into the same per-lot gallery at build time (`build_fts.py`/`build_xts.py`, see [Build Pipeline](Build-Pipeline#two-photo-columns-per-target-merged-into-one-gallery)). As of 2026-08-12, `--photo-column` on `scripts/gha/fetch_drive.py` is repeatable, and `.github/workflows/weekly-update.yml` passes both columns for each target. The photo columns hold comma-separated Drive URLs/IDs; `fetch_drive.py` dedupes IDs across all specified columns before downloading.
 

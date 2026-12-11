@@ -26,6 +26,8 @@ The network-free Python that turns a downloaded `.xlsx` and a folder of raw phot
 
 **Compute from raw responses, never from summary tabs.** Every number is recomputed from individual submissions on each build. The original fentanyl sheet's hand-maintained "Summary" tabs had drifted out of sync with the raw responses, so nothing is trusted from a spreadsheet's own aggregate tabs.
 
+**Update 2026-12-11:** `build_xts.py` and `build_mts.py` now find their columns by header text (`find_columns`) and stop with an error if a block has the wrong size, so a reordered form no longer silently misaligns them; `build_fts.py` is still positional. The rest of this paragraph describes the FTS approach and the original XTS one.
+
 **Column positions are hardcoded, not inferred from header text.** Both build scripts hold a `COL = dict(...)` of 0-indexed positions near the top, verified against the live sheet as of 2026-08. Inferring structure from header strings is fragile against typos and form reordering, both of which have already happened. If a form's question order changes, these indices go stale *silently* (wrong data in the right shape, not a crash). Re-verify against a fresh header row after any form edit.
 
 ## Every date-like column needs `excel_serial_to_dt()`, not just the timestamp

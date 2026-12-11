@@ -7,6 +7,13 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-12-11] decision | Xylazine dashboard rebuilt on the 2026 form and opened as a DRAFT
+
+- by: MaryaLieberman via claude-code
+- `build_xts.py` now reads the new "Xylazine Lot Characteristics 2026" response sheet (header-based columns, 10 interferents without MDMA, 25-strip panels, 3 blanks, combined 0.7/0.2 mg/mL answers where "Negative at 2.0 mg/mL" means skipped). Completion rules, the workflow fetch step and the template's "not tested" wording were updated to match. Verified on the first entry (one record, six photos fetched).
+- The page is published at xts.html as a DRAFT (watermark, banner, noindex), linked from the hub with the badge "Under construction"; the hub still shows no xylazine figures and the tracker does not link to it (`XTS_UNDER_CONSTRUCTION` stays True, new `XTS_DRAFT_PAGE` True). The 2025 sheet is no longer read; Anita is re-entering the validated data.
+- The form's photo subfolders are still under parent folder `19wKC...` and the service account can read it. Details: [Xylazine Dashboard 2026 Form](Xylazine-Dashboard-2026-Form).
+
 ## [2026-12-04] decision | Xylazine tester photo sheets designed
 
 - by: MaryaLieberman via claude-code

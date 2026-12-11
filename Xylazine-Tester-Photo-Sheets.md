@@ -25,7 +25,7 @@ Printable Word template (and PDF) for the students who run the xylazine lot-char
 | 4 | 3 DI water blanks, then 10 interferents at 2.0 mg/mL | 13 |
 | 5 | The 10 interferents at 0.7 mg/mL, then at 0.2 mg/mL (follow-up only) | 20 |
 
-Interferent panel (the new form's, in its order): APRACLONI, CETIRI, CLONI, DIPHEN, *KETA, LIDO, *METH, PROMETH, ROMI, TIZA. Asterisks mark controlled substances. MDMA was dropped from the panel because it never interfered on any strip; cetirizine, which did, stays. The 2025 form and the current XTS dashboard (`completion_rules.py`, `build_xts.py`) still have the older eleven-substance panel with MDMA, so they need updating when the new sheet is connected.
+Interferent panel (the new form's, in its order): APRACLONI, CETIRI, CLONI, DIPHEN, *KETA, LIDO, *METH, PROMETH, ROMI, TIZA. Asterisks mark controlled substances. MDMA was dropped from the panel because it never interfered on any strip; cetirizine, which did, stays. The 2025 form had eleven substances including MDMA; `build_xts.py` and `completion_rules.py` were updated to the ten-substance panel on 2026-12-11 (see [Xylazine Dashboard 2026 Form](Xylazine-Dashboard-2026-Form)). The form lists the panels in the order 1000 DI, 2500 DI, 2500 tap, whereas the sheets run 2500 DI, 2500 tap, 1000 DI; each page title names its condition, so the order only matters for convenience.
 
 ## Layout
 
@@ -37,4 +37,4 @@ Same look as the medetomidine sheets: a header on every page with boxes for bran
 - **Follow-up rule.** Page 5 tells testers to run a substance at 0.7 and 0.2 mg/mL only if it was positive or faint at 2.0 mg/mL, matching `follow_up_mgs` for XTS in `completion_rules.py`.
 - **Strip numbering.** Pages 1-3 assume the form numbers 25 strips per condition.
 - **Photo question wording.** The new form's 2.0 mg/mL photo question says "the ten 2.0 mg/mL interference strips", which matches page 4.
-- The new form's questions were not readable through Drive, so the panel came from Marya directly. Its response sheet is not yet connected, and `build_xts.py` has not been updated for it.
+- The panel was first given by Marya directly (the form's questions were not readable through Drive) and later confirmed against the response sheet's headers. The intensity scale in the form is 0 to 10 with 0 = no test line, as the sheets say.
