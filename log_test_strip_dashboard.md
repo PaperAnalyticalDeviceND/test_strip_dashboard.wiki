@@ -7,6 +7,12 @@ up: "[[Home_test_strip_dashboard]]"
 
 Chronological record of wiki activity.
 
+## [2026-12-22] decision | Sheet ingest must flag unrecognized result wording
+
+- by: MaryaLieberman via claude-code
+- Requirement noted after three typed `Faint test line` cells were silently dropped from the xylazine page. `build_xts.py` is fixed; `build_mts.py` (interferent cells) and `build_fts.py` (no check) are still open. See [Build Pipeline](Build-Pipeline).
+- Same day, xylazine page: faint interferent lines are now an "inconclusive" category, tests are dated by the sheet's "Date tested" column, and uploaded PDFs are shown page by page.
+
 ## [2026-12-11] decision | Xylazine dashboard rebuilt on the 2026 form and opened as a DRAFT
 
 - by: MaryaLieberman via claude-code
