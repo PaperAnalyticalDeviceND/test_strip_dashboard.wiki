@@ -10,7 +10,7 @@ Chronological record of wiki activity.
 ## [2026-12-22] decision | Sheet ingest must flag unrecognized result wording
 
 - by: MaryaLieberman via claude-code
-- Requirement noted after three typed `Faint test line` cells were silently dropped from the xylazine page. All three builders now flag them and the run fails after publishing; also fixed 33 fentanyl HEIC photos that never converted. See [Build Pipeline](Build-Pipeline).
+- Requirement noted after three typed `Faint test line` cells were silently dropped from the xylazine page. All three builders now flag them, and contradicting interference answers, and the run fails after publishing; a missing entry counts as not tested; also fixed 33 fentanyl HEIC photos that never converted. See [Build Pipeline](Build-Pipeline).
 - Same day, xylazine page: faint interferent lines are now an "inconclusive" category, tests are dated by the sheet's "Date tested" column, and uploaded PDFs are shown page by page.
 
 ## [2026-12-11] decision | Xylazine dashboard rebuilt on the 2026 form and opened as a DRAFT

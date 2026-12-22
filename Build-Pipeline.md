@@ -38,7 +38,9 @@ Why this was noted: three xylazine interferent cells typed as `Faint test line` 
 
 **Implemented and live, 2026-12-22.** `build_fts.py`, `build_xts.py` and `build_mts.py` each list unreadable cells (cell name, lot, typed text) with `common.report_unrecognized`. The workflow's last step fails the run when there are any, after the dashboards have published. After every rebuild, check the run result and report any listed cells.
 
-The flag covers wording only. It does not yet catch entries that contradict each other in one row (for example a follow-up cell reading "Negative at 2.0 mg/mL" when the 2.0 mg/mL cell is a faint line).
+**Contradicting answers are flagged too** (`common.contradictory_cells`, live 2026-12-22): a follow-up reading "Negative at 2.0 mg/mL" when the 2.0 mg/mL cell is not a negative, and a clear positive at a lower concentration when a higher one reads negative.
+
+A blank or "did not test" cell means the strip was not run. It is never flagged by itself. The xylazine page says when a follow-up to a positive or faint strip was not tested.
 
 **Photos:** the build server's ImageMagick could not decode some iPhone HEIC uploads (33 fentanyl photos were missing, in runs back to early October); `pillow-heif` now decodes HEIC.
 
