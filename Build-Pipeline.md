@@ -36,15 +36,11 @@ The network-free Python that turns a downloaded `.xlsx` and a folder of raw phot
 
 Why this was noted: three xylazine interferent cells typed as `Faint test line` (without "intensity = 1, 2, or 3") were dropped, so the live page showed them as not tested. The build stayed green with no warning.
 
-State as of 2026-12-22:
+**Implemented and live, 2026-12-22.** `build_fts.py`, `build_xts.py` and `build_mts.py` each list unreadable cells (cell name, lot, typed text) with `common.report_unrecognized`. The workflow's last step fails the run when there are any, after the dashboards have published. After every rebuild, check the run result and report any listed cells.
 
-| Builder | Unknown wording | Flagged? |
-|---|---|---|
-| `build_xts.py` | cell is ignored | Yes, a `WARNING:` line in the workflow log. A bare `Faint test line` is now read as faint. The warning previously ran before the interferent cells were parsed. |
-| `build_mts.py` | cell is ignored | **Partly.** The warning prints before `build_dashboard_data`, which is where interferent cells are parsed, so unknown interferent wording is silent. |
-| `build_fts.py` | exact string match; anything unknown still counts as run, so it reads as not positive | **No.** |
+The flag covers wording only. It does not yet catch entries that contradict each other in one row (for example a follow-up cell reading "Negative at 2.0 mg/mL" when the 2.0 mg/mL cell is a faint line).
 
-Still open: fix the MTS and FTS rows, and make the flag visible without opening the log (the run stays green, so a log line is easy to miss).
+**Photos:** the build server's ImageMagick could not decode some iPhone HEIC uploads (33 fentanyl photos were missing, in runs back to early October); `pillow-heif` now decodes HEIC.
 
 ## Every date-like column needs `excel_serial_to_dt()`, not just the timestamp
 
